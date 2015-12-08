@@ -12,7 +12,7 @@
 | R5    | Logging              | Logging allows tracking down issues |
 | R6    | Active Support       | In case of an issue, we want to be able to solve the problem either by fixing bugs on our own or by issuing tickets |
 | O1    | Graphical Integration | A predefined integration into a graphical editor would be beneficial if we choose that one |
-| O2    | EA Integration       | Native support for Enterprise Architect includes model transformations from standard UML 2.5 models to the internal models and the synchronization |
+| O2    | EA Integration       | Native support for Enterprise Architect including model transformations from standard UML 2.5 models to the internal models and the synchronization |
 
 ## Evaluation Results
 ## Choice
