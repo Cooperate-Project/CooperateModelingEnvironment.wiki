@@ -1,6 +1,10 @@
 ## Candidates
--   [ModelBus](https://www.modelbus.org/en/modelbusoverview.html)
--   [CDO](https://wiki.eclipse.org/CDO)
+-   ModelBus
+  - [Evaluation Results](#modelbus)
+  - [Website](https://www.modelbus.org/en/modelbusoverview.html)
+-   CDO
+  - [Evaluation Results](#cdo)
+  - [Website](https://wiki.eclipse.org/CDO)
 
 ## Requirements
 | ID | Name |
