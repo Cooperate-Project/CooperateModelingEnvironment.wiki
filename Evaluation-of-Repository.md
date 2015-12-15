@@ -5,18 +5,18 @@
 ## Requirements
 | ID | Name |
 |:---|:-----|
-| [1](#r1-emf-based-xmi-supported) | [EMF-based XMI supported](#r1-emf-based-xmi-supported) | 
-| [2](#r2-team-provider-interface) | [Team Provider Interface](#r2-team-provider-interface) | 
-| [3](#r3-versioning) | [Versioning](#r3-versioning) | 
-| [4](#r4-interactive-modeling) | [Interactive Modeling](#r4-interactive-modeling) | 
-| [5](#r5-logging) | [Logging](#r5-logging) | 
-| [6](#r6-actively-supported) | [Actively Supported](#r6-actively-supported) | 
-| [7](#r7-source-code-available) | [Source Code Available](#r7-source-code-available) | 
-| [8](#r8-open-source-license) | [Open Source License](#r8-open-source-license) | 
-| [9](#r9-usable-for-free) | [Usable for free](#r9-usable-for-free) | 
-| [10](#r10-customizable-workflow) | [Customizable Workflow](#r10-customizable-workflow) | 
-| [11](#r11-integration-graphical-editor) | [Integration Graphical Editor](#r11-integration-graphical-editor) | 
-| [12](#r12-integration-ea) | [Integration EA](#r12-integration-ea) | 
+| [R1](#r1-emf-based-xmi-supported) | [EMF-based XMI supported](#r1-emf-based-xmi-supported) | 
+| [R2](#r2-team-provider-interface) | [Team Provider Interface](#r2-team-provider-interface) | 
+| [R3](#r3-versioning) | [Versioning](#r3-versioning) | 
+| [R4](#r4-interactive-modeling) | [Interactive Modeling](#r4-interactive-modeling) | 
+| [R5](#r5-logging) | [Logging](#r5-logging) | 
+| [R6](#r6-actively-supported) | [Actively Supported](#r6-actively-supported) | 
+| [R7](#r7-source-code-available) | [Source Code Available](#r7-source-code-available) | 
+| [R8](#r8-open-source-license) | [Open Source License](#r8-open-source-license) | 
+| [R9](#r9-usable-for-free) | [Usable for free](#r9-usable-for-free) | 
+| [R10](#r10-customizable-workflow) | [Customizable Workflow](#r10-customizable-workflow) | 
+| [R11](#r11-integration-graphical-editor) | [Integration Graphical Editor](#r11-integration-graphical-editor) | 
+| [R12](#r12-integration-ea) | [Integration EA](#r12-integration-ea) | 
 
 ### R1 EMF-based XMI supported
 | Property | Value |
