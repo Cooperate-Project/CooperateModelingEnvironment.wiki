@@ -159,7 +159,7 @@
 ### CDO
 | ID | Name | Met? | Source | Comment | 
 |:---|:---|:---|:---|:---|
-| 1 | EMF-based XMI supported | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
+| 1 | EMF-based models supported | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
 | 2 | Team Provider Interface | full | Empirical, [Reference](http://help.eclipse.org/juno/index.jsp?topic=%2Forg.eclipse.emf.cdo.doc%2Fjavadoc%2Forg%2Feclipse%2Femf%2Fcdo%2Fteam%2Fpackage-summary.html) |  | 
 | 3 | Versioning | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
 | 4 | Interactive Modeling | full | Empirical, [Reference](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.emf.cdo.doc%2Fhtml%2Fusers%2FDoc08_Collaborating.html) | Actively maintained, in development | 
