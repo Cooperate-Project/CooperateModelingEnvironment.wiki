@@ -144,14 +144,35 @@
 
 ## Evaluation Results
 
+### ModelBus
+
+ModelBus meets the most requirements we specified (see below). Especially, the customizable workflow that allows incorporating transformations, serializations, and so on is beneficial for the project. There are adapters for integrating Enterprise Architect and Papyrus. Nevertheless, there are some drawbacks: The requirements related to maintenance and support are at most partially met. ModelBus is not actively developed or supported anymore. The documentation is not precise and solving issues based on the logs is often not possible. Additionally, the interactive modeling was not stable in our tests.
+
+| ID | Name | Met? | Source | Comment | 
+|:---|:---|:---|:---|:---|
+| 1 | Support for Models Compatible to Eclipse | full | Empirical, [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_Flyer_en.pdf) |  | 
+| 2 | API Access via Eclipse | full | [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_UserGuide_0983_v1.9.9.pdf) | e.g. via TeamProvider | 
+| 3 | Versioning | full | Empirical, [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_Flyer_en.pdf) |  | 
+| 4 | Interactive Modeling | full | [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_UserGuide_0983_v1.9.9.pdf) | Implemented for Papyrus | 
+| 5 | Logging | partial | Empirical | Error messages often not meaningful. To less information logged. | 
+| 6 | Actively Supported | no | [Reference](http://www.modelbus.org/projects/ModelBus/static/custom/file/updatesite/modelbus/) | No recent releases | 
+| 7 | Source Code Available | no |  | No source code repository found, no response to request | 
+| 8 | Open Source License | full | [Reference](https://marketplace.eclipse.org/content/modelbus/metrics) | EPL | 
+| 9 | Customizable Workflow | full | [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_UserGuide_0983_v1.9.9.pdf) | Orchestration allows executing customized workflows including transformations | 
+| 10 | Integration Graphical Editor | full | [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_UserGuide_0983_v1.9.9.pdf) | Integration in Papyrus | 
+| 11 | Integration EA | partial | Empirical, [Reference](https://www.modelbus.org/projects/ModelBus/static/custom/file/docs/modelbus/ModelBus_Flyer_en.pdf) | Commercial license, does not work with UML 2.5 models, unstable | 
+
 ### CDO
+
+CDO meets most of the requirements (see below). It provides stable interactive modeling capabilities for the Papyrus editor and is integrated well in Eclipse. It has a community and is actively maintainted. Our experience shows that filed issues are solved fast. CDO, however, does not provide an integration connector for Enterprise Architect and has no ability to include custom workflows after commits.
+
 | ID | Name | Met? | Source | Comment | 
 |:---|:---|:---|:---|:---|
 | 1 | Support for Models Compatible to Eclipse | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
 | 2 | API Access via Eclipse | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
 | 3 | Versioning | full | Empirical, [Reference](https://wiki.eclipse.org/CDO) |  | 
 | 4 | Interactive Modeling | full | Empirical, [Reference](http://help.eclipse.org/mars/index.jsp?topic=%2Forg.eclipse.emf.cdo.doc%2Fhtml%2Fusers%2FDoc08_Collaborating.html) | Actively maintained, in development | 
-| 5 | Logging |  |  |  | 
+| 5 | Logging | full | Empirical, [Reference](https://wiki.eclipse.org/Setting_up_a_CDO_Server) | Various log levels possible | 
 | 6 | Actively Supported | full | [Reference](https://projects.eclipse.org/projects/modeling.emf.cdo) | Reported bugs fixed fast | 
 | 7 | Source Code Available | full | [Reference](http://projects.eclipse.org/projects/modeling.emf.cdo/developer) |  | 
 | 8 | Open Source License | full | [Reference](https://projects.eclipse.org/projects/modeling.emf.cdo) | EPL 1.0 | 
