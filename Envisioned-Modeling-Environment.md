@@ -1,0 +1,3 @@
+The Cooperate project aims for proving a collaborative modeling environment that provides accessible editors. As can be seen from the image below, the envisioned system consists of a central model storage (Repository) and various editors. Each user can select a preferred model representation. The modeling environment provides a graphical and a textual editor. Each editor displays the same information and allows the same editor operations, so users of a specific editor have no disadvantages over users of another editor. In addition, the industrial graphical model editor Enterprise Architect will be connected to the Cooperate modeling environment to lower the migration effort in industrial scenarios.
+
+[[img/vision.png]]
