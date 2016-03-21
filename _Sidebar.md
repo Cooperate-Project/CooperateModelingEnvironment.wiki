@@ -8,4 +8,4 @@
 
 Tools
 * [Notation2Plant](Notation2Plant)
-  * [[Installation]](Notation2Plant Installation)
+  * [Installation](Notation2Plant Installation)
