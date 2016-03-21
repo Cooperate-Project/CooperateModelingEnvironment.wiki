@@ -2,6 +2,6 @@
 
 Most important pages to start right away:
 
-* [Installation](Installation)
+* [Installation](N2P Installation)
 * [Quick Start Guide](Quick Start Guide)
 * [Consolidation Screencast](Consolidation Screencast)
