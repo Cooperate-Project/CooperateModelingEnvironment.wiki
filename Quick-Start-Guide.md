@@ -7,7 +7,7 @@ To follow this quick start, it is recommended to use the [Uml Examples](https://
 First of all you have to open the "Notation2Plant View" and the "Model Explorer".
 <a href="notation2plantImg/openViewMenu.png"><img src="notation2plantImg/openViewMenu.png" width="300" alt="Open Notation2Plant View"></a><a href="notation2plantImg/openView.png"><img src="notation2plantImg/openView.png" width="300" alt="Open Notation2Plant View"></a>
 
-After that open the "IntroductionCourse" from the example project and select the use case diagram.
+Now open the "IntroductionCourse" from the example project and select the use case diagram.
 <a href="notation2plantImg/openUseCase.png"><img src="notation2plantImg/openUseCase.png" width="300" alt="Open UseCase"></a>
 
 Switch now to the Notation2Plant View and you'll see that the selected use case diagram has been transformed into PlantUML notation.
