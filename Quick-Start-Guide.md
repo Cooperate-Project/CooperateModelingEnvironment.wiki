@@ -1,7 +1,7 @@
 This is a short introduction how to use the Plant2UmlParser.
 
 ## Preparation
-To follow this quick start, it is recommended to use the [Uml Examples](https://github.com/Cooperate-Project/PlantUMLPrinterParser/tree/master/misc/de.cooperateproject.plantumlpp.examples) from this project. Start your eclipse and import the example project into your eclipse workspace.
+To follow this quick start, it is recommended to use the [Uml Examples](https://github.com/Cooperate-Project/PlantUMLPrinterParser/tree/master/misc/de.cooperateproject.plantumlpp.examples) from this project. Start your Eclipse and import the example project into your Eclipse workspace.
 
 ## Transform Your First Diagram
 First of all you have to open the "Notation2Plant View" and the "Model Explorer".
