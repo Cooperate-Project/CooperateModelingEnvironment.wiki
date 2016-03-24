@@ -2,9 +2,9 @@
 
 **What ist Notation2Plant?**
 
-Notation2Plant is an Eclipse plugin, that transforms [Papyrus](https://eclipse.org/papyrus/) UML diagrams into [PlantUML](http://plantuml.com/). 
+Notation2Plant is an Eclipse plugin, that transforms UML diagrams created with [Papyrus](https://eclipse.org/papyrus/) into [PlantUML](http://plantuml.com/). 
 
-The plugin supports the following diagrams:
+The plugin supports the following UML diagrams:
 * class diagram
 * activity diagram
 * use case diagram
