@@ -10,4 +10,3 @@ Tools
 * [Notation2Plant](Notation2Plant)
   * [Installation](N2P Installation)
   * [Quick Start Guide](Quick Start Guide)
-  * [Screencast](Screencast)
