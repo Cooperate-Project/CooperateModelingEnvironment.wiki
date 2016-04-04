@@ -1,8 +1,8 @@
 ##Hello and welcome to the Papyrus Textual Diagram Provider wiki
 
-**What ist Papyrus Textual Diagram Provider?**
+**What is the Papyrus Textual Diagram Provider?**
 
-Papyrus Textual Diagram Provider is an Eclipse plugin, that transforms UML diagrams created with [Papyrus](https://eclipse.org/papyrus/) into a textual representation. At the moment only [PlantUML](http://plantuml.com/) is supported. 
+The Papyrus Textual Diagram Provider is an Eclipse plugin, that transforms UML diagrams created with [Papyrus](https://eclipse.org/papyrus/) into a textual representation. At the moment only [PlantUML](http://plantuml.com/) is supported. 
 
 The plugin supports the following UML diagrams:
 * class diagram
