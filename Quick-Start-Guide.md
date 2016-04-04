@@ -23,10 +23,10 @@ To stop the live transformation just click the stop button to the right and the 
 
 <a href="textualDiagramProviderImg/stop.png"><img src="textualDiagramProviderImg/stop.png" width="350" alt="stop live transformation"></a>
 
-You can use the resulting PlantUml Code in any application that supports PlantUml for example the [PlantUML Web Server] (http://plantuml.com/plantuml/form) or you can click on the PlantUML Viewer Button on the right of the TextualDiagram View.
+You can use the resulting PlantUml code in any application that supports PlantUml for example the [PlantUML Web Server] (http://plantuml.com/plantuml/form) or you can enable graphical visualization for the PlantUML code by clicking the PlantUML viewer Button the right of the TextualDiagram View.
 
 <a href="textualDiagramProviderImg/graphical_visualization.png"><img src="textualDiagramProviderImg/graphical_visualization.png" width="350" alt="open graphical visualization"></a>
 
-Now the PlantUML Viewer will open and transform the PlantUml Code into a UML diagram again.
+Now the PlantUML Viewer will open and transform the PlantUml code into a UML diagram again.
 
 <a href="textualDiagramProviderImg/plantumlViewer.png"><img src="textualDiagramProviderImg/plantumlViewer.png" width="600" alt="PlantUML viewer"></a>
