@@ -21,12 +21,12 @@ If you add or remove elements the TextualDiagram View will be updated.
 
 To stop the live transformation just click the stop button to the right and the live transformation will stop until you click it again.
 
-<a href="textualDiagramProviderImg/stop.png"><img src="textualDiagramProviderImg/stop.png" width="300" alt="stop live transformation"></a>
+<a href="textualDiagramProviderImg/stop.png"><img src="textualDiagramProviderImg/stop.png" width="350" alt="stop live transformation"></a>
 
 You can use the resulting PlantUml Code in any application that supports PlantUml for example the [PlantUML Web Server] (http://plantuml.com/plantuml/form) or you can click on the PlantUML Viewer Button on the right of the TextualDiagram View.
 
-<a href="textualDiagramProviderImg/graphical_visualization.png"><img src="textualDiagramProviderImg/graphical_visualization.png" width="300" alt="open graphical visualization"></a>
+<a href="textualDiagramProviderImg/graphical_visualization.png"><img src="textualDiagramProviderImg/graphical_visualization.png" width="350" alt="open graphical visualization"></a>
 
 Now the PlantUML Viewer will open and transform the PlantUml Code into a UML diagram again.
 
-<a href="textualDiagramProviderImg/plantumlViewer.png"><img src="textualDiagramProviderImg/plantumlViewer.png" width="300" alt="PlantUML viewer"></a>
+<a href="textualDiagramProviderImg/plantumlViewer.png"><img src="textualDiagramProviderImg/plantumlViewer.png" width="600" alt="PlantUML viewer"></a>
