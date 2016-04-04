@@ -1,4 +1,4 @@
-This is a short introduction how to use the Plant2UmlParser.
+This is a short introduction how to use the Papyrus Textual Diagram Provider.
 
 ## Preparation
 To follow this quick start, it is recommended to use the [Uml Examples](https://github.com/Cooperate-Project/PlantUMLPrinterParser/tree/master/misc/de.cooperateproject.plantumlpp.examples) from this project. Start your Eclipse and import the example project into your Eclipse workspace.
