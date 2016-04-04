@@ -8,6 +8,6 @@
 
 Tools
 * [Papyrus Textual Diagram Provider](Notation2Plant)
-  * [Installation](N2P Installation)
+  * [Installation](Papyrus Textual Diagram Provider Installation)
   * [Quick Start Guide](Quick Start Guide)
   * [Screencasts](Papyrus Textual Diagram Provider Screencasts)
