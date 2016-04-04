@@ -11,7 +11,7 @@ The plugin supports the following UML diagrams:
 
 **Most important pages to start right away:**
 
-* [Installation](N2P Installation)
+* [Installation](Papyrus Textual Diagram Provider Installation)
 * [Quick Start Guide](Quick Start Guide)
 * [Screencast](Papyrus Textual Diagram Provider Screencasts)
 
