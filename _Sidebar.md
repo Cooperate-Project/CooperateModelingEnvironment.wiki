@@ -7,7 +7,7 @@
 * [Enterprise Architect Connection](Evaluation of Enterprise Architect Connector)
 
 Tools
-* [Papyrus Textual Diagram Provider](Notation2Plant)
+* [Papyrus Textual Diagram Provider](Papyrus Textual Diagram Provider)
   * [Installation](Papyrus Textual Diagram Provider Installation)
   * [Quick Start Guide](Quick Start Guide)
   * [Screencasts](Papyrus Textual Diagram Provider Screencasts)
