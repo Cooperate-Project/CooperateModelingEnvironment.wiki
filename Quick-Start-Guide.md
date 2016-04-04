@@ -4,21 +4,29 @@ This is a short introduction how to use the Plant2UmlParser.
 To follow this quick start, it is recommended to use the [Uml Examples](https://github.com/Cooperate-Project/PlantUMLPrinterParser/tree/master/misc/de.cooperateproject.plantumlpp.examples) from this project. Start your Eclipse and import the example project into your Eclipse workspace.
 
 ## Transform Your First Diagram
-First of all you have to open the "Notation2Plant View" and the "Model Explorer".
-<a href="notation2plantImg/openViewMenu.png"><img src="notation2plantImg/openViewMenu.png" width="460" alt="Open Notation2Plant View"></a>  <a href="notation2plantImg/openView.png"><img src="notation2plantImg/openView.png" height="320" alt="Open Notation2Plant View"></a>
+First of all you have to open the "TextualDiagram View" and the "Model Explorer".
+<a href="textualDiagramProviderImg/openViewMenu.png"><img src="textualDiagramProviderImg/openViewMenu.png" width="460" alt="Open TextualDiagram View"></a>  <a href="textualDiagramProviderImg/openView.png"><img src="textualDiagramProviderImg/openView.png" height="320" alt="Open TextualDiagram View"></a>
 
 
 Now open the "IntroductionCourse" from the example project and select the use case diagram.
-<a href="notation2plantImg/openUseCase.png"><img src="notation2plantImg/openUseCase.png" width="300" alt="Open UseCase"></a>
+<a href="textualDiagramProviderImg/openUseCase.png"><img src="textualDiagramProviderImg/openUseCase.png" width="300" alt="Open UseCase"></a>
 
 
-Switch now to the Notation2Plant View and you'll see that the selected use case diagram has been transformed into PlantUML notation.
+Switch now to the TextualDiagram View and you'll see that the selected use case diagram has been transformed into PlantUML notation.
 
-<a href="notation2plantImg/translated.png"><img src="notation2plantImg/translated.png" width="600" alt="translated"></a>
+<a href="textualDiagramProviderImg/translated.png"><img src="textualDiagramProviderImg/translated.png" width="600" alt="transformed"></a>
 
 
-If you add or remove elements the Notation2Plant View will be updated. 
+If you add or remove elements the TextualDiagram View will be updated. 
 
 To stop the live transformation just click the stop button to the right and the live transformation will stop until you click it again.
 
-<a href="notation2plantImg/stop.png"><img src="notation2plantImg/stop.png" width="300" alt="stop live transformation"></a>
+<a href="textualDiagramProviderImg/stop.png"><img src="textualDiagramProviderImg/stop.png" width="300" alt="stop live transformation"></a>
+
+You can use the resulting PlantUml Code in any application that supports PlantUml for example the [PlantUML Web Server] (http://plantuml.com/plantuml/form) or you can click on the PlantUML Viewer Button on the right of the TextualDiagram View.
+
+<a href="textualDiagramProviderImg/graphical_visualization.png"><img src="textualDiagramProviderImg/graphical_visualization.png" width="300" alt="open graphical visualization"></a>
+
+Now the PlantUML Viewer will open and transform the PlantUml Code into a UML diagram again.
+
+<a href="textualDiagramProviderImg/plantumlViewer.png"><img src="textualDiagramProviderImg/plantumlViewer.png" width="300" alt="PlantUML viewer"></a>
