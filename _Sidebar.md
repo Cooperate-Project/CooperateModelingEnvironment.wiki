@@ -1,7 +1,10 @@
-[Modeling Environment](Modeling Environment)
+Modeling Environment
 * [Installation](Installation of Modeling Environment)
 * [Quick Start Guide](Quick Start Guide of Modeling Environment)
 * [Concept](Envisioned Modeling Environment)
+* Editors
+  * [Textual Editors](Textual Editors in Modeling Environment)
+  * [Graphical Editor](Graphical Editor in Modeling Environment)
 
 [Development Environment](Development Environment)
 * [Technical Evaluation](Technical Evaluation)
