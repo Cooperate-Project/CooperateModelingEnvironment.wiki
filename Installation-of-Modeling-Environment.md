@@ -18,7 +18,7 @@ In order to install the Modeling Environment, please adhere to the following ste
   * Select the all items of the category "Cooperate Modeling Environment"
   * Ensure you have ticked `Contact all update sites during install to find required software`
   * Use the `Next` button to review the extensions to be installed
-  * Use the `Next` button and accept the license
+  * Select `Agree` and use the `Next` button and accept the license
   * Wait for the installation to finish and accept the security warning about unsigned content
 * Restart Eclipse in order to apply the changes
 
