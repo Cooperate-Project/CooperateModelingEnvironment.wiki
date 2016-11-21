@@ -10,16 +10,18 @@ The release update site contains fairly stable builds intended for public testin
 In this manual, we assume that the Cooperate Model Repository is already installed and running. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
 
 In order to install the Modeling Environment, please adhere to the following steps:
-* Download and run Eclipse Neon SR1
-  * You can use any Eclipse edition but the [Java Developer Edition](https://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/neon1a) is favorable
-* Add the update site URL to your Eclipse installation (see [this external manual](http://help.eclipse.org/neon/index.jsp?topic=%2Forg.eclipse.platform.doc.user%2Ftasks%2Ftasks-127.htm) on how to add update sites to Eclipse)
-* Install the Cooperate Eclipse extensions
-  * Select the newly added update site
-  * Select the all items of the category "Cooperate Modeling Environment"
-  * Ensure you have ticked `Contact all update sites during install to find required software`
-  * Use the `Next` button to review the extensions to be installed
-  * Select `Agree` and use the `Next` button and accept the license
-  * Wait for the installation to finish and accept the security warning about unsigned content
-* Restart Eclipse in order to apply the changes
+* Download and run [Eclipse Neon SR1](https://www.eclipse.org/downloads/packages/eclipse-ide-java-developers/neon1a). NOTE: You can use any Eclipse edition but the Java Developer Edition is favourable.
+* Add the update site URL to your Eclipse installation. One way to do this is the following: 
+  * Go to `Help` - `Install New Software` - click on `Add`
+  * Enter a name, e.g. Cooperate
+  * Paste one of the update site (Releases or Snapshots; both URLs are given at the top of this Wiki page) in the input field location
+  * Press `OK` to close the dialog `Add Repository`
+* Now select the (newly created) update site from the select box `Work with`
+* Select the all items of the category "Cooperate Modeling Environment"
+* Ensure you have enabled the option `Contact all update sites during install to find required software`
+* Click on `Next` to review the extensions to be installed
+* Agree on the licence terms and click `Finish`.
+* Wait for the installation to finish and accept the security warning about unsigned content
+* Restart Eclipse in order to apply the change
 
 You installed all required extensions. Please see the [Quickstart Guide](Quick Start Guide of Modeling Environment) for more information on how to start using the modeling environment.
