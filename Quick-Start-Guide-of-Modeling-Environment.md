@@ -23,8 +23,8 @@ You can create diagrams by using the according wizard:
 * Goto `File` - `New` - `Other`
 * In the `Cooperate` category, select `Class Diagram`
 * The upper text box defines the name of the model in the form `projectName/modelName`
-** You can select available projects and models in the list below this text box
-** You can enforce creating a new model by typing a new model name after the project name. For instance, if you called your project `test`, you could enter `test/model`
+  * You can select available projects and models in the list below this text box
+  * You can enforce creating a new model by typing a new model name after the project name. For instance, if you called your project `test`, you could enter `test/model`
 * Enter the name of the diagram in the text box at the bottom
 
 The new diagram is now stored on the CDO server. A new entry in the `models` folder of your project will appear that you can use to [edit the diagram](#editing-a-diagram).
