@@ -4,7 +4,7 @@ Modeling Environment
 * [Concept](Envisioned Modeling Environment)
 * [Editors](Editors in Modeling Environment)
   * [Textual Editors](Textual Editors in Modeling Environment)
-    * [Class Diagram Editor](Class Diagram Editor)
+    * [Class Diagram Syntax](Class Diagram Syntax)
   * [Graphical Editor](Graphical Editor in Modeling Environment)
 
 [Development Environment](Development Environment)
