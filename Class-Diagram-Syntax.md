@@ -1,0 +1,1 @@
+* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires a title – right after the start tag, put in quotation mark: `@start-cls “My Title”`.
