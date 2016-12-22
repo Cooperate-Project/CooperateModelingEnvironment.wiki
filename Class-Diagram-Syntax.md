@@ -15,7 +15,7 @@
 * The order of elements within a class diagram is pre-defined and must be kept. At first, the imports are defined followed by classifiers, associations, and packages. Details of each element desciption is given in the subsequent sections.
 
 ## Class
-* A class is introduced with the identifier `class` followed by an unique id. The id should not include empty spaces and should follow the CamelCase convention: `class MyClass`. The id must put in quotation marks if empty spaces are used. In terms of long class names, an alias can be put right after the id - introduced with as -. for instance, `class “LongClassName” as Long`.     
+* A class is introduced with the identifier `class` followed by an unique id. The id should not include empty spaces and should follow the CamelCase convention, e.g. `class MyClass`. The id must put in quotation marks if empty spaces are used, e.g. `class "My Class"`. In terms of long class names, an alias can be put right after the id - introduced with as. For instance, `class “LongClassName” as Long`.     
 
 
 
