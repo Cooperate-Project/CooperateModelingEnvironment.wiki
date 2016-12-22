@@ -28,6 +28,10 @@
 * The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
 * To specify the visability of attributes, or to recognized an attribute as "static" or "final", the corresponding keyword is placed before the attribute name, e.g.:
  * `final pi:float`
-
+* This scheme is the same for methods:
+ * Visability: `public static main(argument: String):void`
+ * Retrun parameters: `methodename():returnType`
+ * Multiple paramaters are seperated with comma: `methodename(parametername:parametertyp, param:String)`
+  
 
 
