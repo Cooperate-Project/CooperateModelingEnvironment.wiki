@@ -4,7 +4,7 @@
 * Unique identifier are used to define core UML elements, for instance, classes, associations, packages, interfaces, etc.
 * Indentation are not relevant – everything can be formatted left-aligned. Though, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
 * The actual description of an element, e.g. a class, is included in braces and starts right after the element identifier. It is recommended to put the opening brace on the same line as the element identifier. The closing brace shall be put on a single line to facilitate finding enclosed element blocks.     
-    class Classname{
-    }
+    `class Classname{`
+    `}`
  
 
