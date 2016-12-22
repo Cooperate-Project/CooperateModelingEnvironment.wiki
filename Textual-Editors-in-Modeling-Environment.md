@@ -6,7 +6,7 @@ It is important to understand that the textual editor is no plain text editor bu
 * Saving is only possible if there is no error in the diagram. A dialog will notify users about existing errors when they attempt to save the diagram.
 * Creating new elements requires an explicit create operation. Users execute this operation via quick fixes that are explained in the [paragraph quick fixes](#quick-fixes).
 
-Besides these restrictions, the textual editors provide commonly known features that allow efficient editing of diagrams. The features are covered in the [paragraph editor features](#editor-features).
+Besides these restrictions, the textual editors provide commonly known features that allow efficient editing of diagrams. The features are covered in the [section editor features](#editor-features).
 
 ## Editor Features
 The editors provide state of the art editing support as described below.
