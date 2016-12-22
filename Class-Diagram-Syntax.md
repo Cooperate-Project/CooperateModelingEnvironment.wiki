@@ -23,9 +23,11 @@
  * `~ class` for a package
 * To specify a class to be abstract, the keyword `abstract` is placed before the keyword class and after the visibility: 
  * `private abstract class MyClass`
-* The definition of attributes and methods is placed within braces after the definition of a class. At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
+* The definition of attributes and methods is placed within braces after the definition of a class. At first the name is given, followed by a colon, followed by the type: 
+ * `attributename: attributetype`
 * The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
-
+* To specify the visability of attributes, or to recognized an attribute as "static" or "final", the corresponding keyword is placed before the attribute name, e.g.:
+ * `final pi:float`
 
 
 
