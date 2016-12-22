@@ -16,6 +16,16 @@
 
 ## Class
 * A class is introduced with the identifier `class` followed by an unique id. The id should not include empty spaces and should follow the CamelCase convention, e.g. `class MyClass`. The id must put in quotation marks if empty spaces are used, e.g. `class "My Class"`. In terms of long class names, an alias can be put right after the id - introduced with as. For instance, `class “LongClassName” as Long`.     
+* To specify the visibility of a class, the following notations must be placed before the keyword `class`:
+** `public class` or `+ class` for a public class (default, if not visibility is given)
+** `private class` or `- class` for a private class
+** `protected class` or `#` class for a protected class
+** `~ class` for a package
+* To specify a class to be abstract, the keyword `abstract` is placed before the keyword class and after the visibility: 
+** `private abstract class MyClass`
+* The definition of attributes and methods is placed within braces after the definition of a class. At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
+*  The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
+
 
 
 
