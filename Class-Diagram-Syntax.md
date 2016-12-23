@@ -64,6 +64,44 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
       class Subclass
    }
 ```
+## Relationships 
+The following 5 types of logical connections are described in the following paragraphs: inheritance, association, realization/implementation, notes, n-ary associations. 
+
+### Inheritance
+* Inheritance means a generalization relationship and is defined by the keyword `isa`.
+* The inheriting class (also known as child or subclass) is placed on the left side, followed by the `isa` keyword, followed by the superclass. For instance: `BMW isa Auto`.
+
+### Realization/implementation
+* Implementing an interface of a class is introduced with the keyword `impl`. 
+* The class that implements the interface is place first, followed by the keyword `impl`, followed by the interface that is implemented. For instance: `MyClass impl MyInterface`.
+
+## Association
+* Generally spoken, associations can link any number of classes. It can be differentiated between indefinite associations, aggregations, and compositions. The corresponding keywords are `asc`, `agg`, and `com`.    
+* The keyword `bi` must be placed before the association keywords to define bi-directional associations. For instance: `bi asc`. 
+* All associations follow the same schema: type of the association, e.g. `asc`, `agg`, and `com`; first involved class; name of the association; second involved class.  For instance: 
+ * `asc Driver own Car`
+ * `agg Car consitstOf Engine`
+ * `com Car consitstOf Wheel`
+* For aggregations and compositions, the “whole” is place on the left side and the “parts” on the right side. 
+* Multiplicities and roles are places right after the class name in squared bracket. Properties of the left class are separated from properties of the right class by a pipe character. Properties within a class are separated with commas. For instance: `asc customer has account [1, Inhaber|*]`.
+
+### N-ary Assoziation
+* Associations that link more than two ends can have a complex structure. The following special syntax is introduced to keep similarity and understandability:  
+* Instead of placing all associated classes with their properties and roles on a single line (compact representation), all involved classes are placed on a separate line – surrounded with braces. For instance:
+```
+   asc assoziationsname{
+      Student studentenrolle *
+      Arbeit 0..1 <
+      Professor 0..1 
+   }
+```
+
+## Notes and Comments
+### Comments and Notes
+* Comments and Notes are represented as string, for instance, "This is a comment".  
+* Notes can be associated with a class by appending the keyword `note` right after the class name. For instance:  `Car note  "Every car has an owner"`.  
+* Notes can also refer to an association. In this case, the keyword `note` is placed at the end of an association. For instance: `BMW isa Car note "Class BMW inherit from class Car"`
+ 
 ## Example
 ```
 @start-cls "Christmas Class Diagram"
