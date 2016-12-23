@@ -1,9 +1,9 @@
 The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid class diagram that uses many of the mentioned features.
 
 ## General elements
-* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls “My Title”`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So the basic structure of a class diagram look like the following example:
+* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls "My Title"`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So the basic structure of a class diagram looks like the following example:
 ```
-   @start-cls „My Title“
+   @start-cls "My Title"
    rootPackage RootElement
    @end-cls
 ```  
@@ -12,18 +12,19 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 * The actual description of an element, e.g. a class desciption, is included in braces and starts right after the element identifier. It is recommended to put the opening brace on the same line as the element identifier. The closing brace shall be put on a single line to facilitate finding enclosed element blocks:     
 ```
     class Classname{
+
     }
 ```
 * The order of elements within a class diagram is pre-defined and must be kept. At first, the imports are defined followed by classifiers, associations, and packages. Details of each element desciption is given in the subsequent sections.
 
 ## Class
-* A class is introduced with the identifier `class` followed by an unique id. The id should not include empty spaces and should follow the CamelCase convention, e.g. `class MyClass`. The id must put in quotation marks if empty spaces are used, e.g. `class "My Class"`. In terms of long class names, an alias can be put right after the id - introduced with as. For instance, `class “LongClassName” as Long`.     
+* A class is introduced with the identifier `class` followed by an unique id. The id should not include empty spaces and should follow the CamelCase convention, e.g. `class MyClass`. The id must put in quotation marks if empty spaces are still used, e.g. `class "My Class"`. In terms of long class names, an alias can be put right after the id - introduced with as. For instance, `class "LongClassName" as Long`.     
 * To specify the visibility of a class, the following notations must be placed before the keyword `class`:
- * `public class` or `+ class` for a public class (default, if not visibility is given)
+ * `public class` or `+ class` for a public class (default, if visibility is not given)
  * `private class` or `- class` for a private class
  * `protected class` or `#` class for a protected class
  * `~ class` for a package
-* To specify a class to be abstract, the keyword `abstract` is placed before the keyword class and after the visibility: 
+* To specify a class to be abstract, the keyword `abstract` is placed between the keyword class and the visibility: 
  * `private abstract class MyClass`
 * The definition of attributes and methods is placed within braces after the definition of a class. At first the name is given, followed by a colon, followed by the type: 
  * `attributename: attributetype`
@@ -35,7 +36,34 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
  * Retrun parameters: `methodename():returnType`
  * Multiple paramaters are seperated with comma: `methodename(parametername:parametertyp, param:String)`
   
+## Interface
+* Interfaces are defined with the keyword `interface`, for instance, `interface Auto`.
+* Attributes and methods are equally defined as for classes. 
+* Through, the keyword `abstract` is not valid for `interfaces`.
 
+## Package
+* To define a package, the keyword `package` in combination with a unique id is used. 
+* An alias is not allowed for the package name.
+* A package requires to define the containing elements, for instance:  
+```
+   package Package1{
+      class class1
+   }
+   package Package2{
+      import package1
+      class class2
+      asc class2 isConnctedWith class1
+   }
+```  	
+* Packages can be also encapsulated, for instance:
+```
+   package Package3{
+      class Test
+      asc Test has Subpackage.Subclass
+      package Subpackeg{
+      class Subclass
+   }
+```
 ## Example
 ```
 @start-cls "Christmas Class Diagram"
