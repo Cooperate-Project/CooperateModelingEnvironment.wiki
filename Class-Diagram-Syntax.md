@@ -1,3 +1,5 @@
+The parts of the syntax are explained in the following paragraphs. At the end of the document, there is a complete example of a valid class diagram that uses many of the mentioned features.
+
 ## General elements
 * A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls “My Title”`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So the basic structure of a class diagram look like the following example:
 ```
@@ -34,4 +36,30 @@
  * Multiple paramaters are seperated with comma: `methodename(parametername:parametertyp, param:String)`
   
 
+## Example
+```
+@start-cls "Christmas Class Diagram"
 
+rootPackage RootElement
+
+abstract class Person {
+	name : string
+}
+
+class "Santa Claus" as Santa
+class Child
+interface Present
+class Toy
+class ToyParts
+class Clothes
+
+Toy impl Present
+Clothes impl Present
+Santa isa Person
+Child isa Person
+asc Santa has Present [1 | *]
+Toy note "Children often do like them more than clothes."
+bi com Toy consistsOf ToyParts [1 | *]
+
+@end-cls
+```
