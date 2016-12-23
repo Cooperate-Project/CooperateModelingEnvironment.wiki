@@ -1,4 +1,4 @@
-The parts of the syntax are explained in the following paragraphs. At the end of the document, there is a complete example of a valid class diagram that uses many of the mentioned features.
+The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid class diagram that uses many of the mentioned features.
 
 ## General elements
 * A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls “My Title”`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So the basic structure of a class diagram look like the following example:
