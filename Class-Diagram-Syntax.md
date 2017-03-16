@@ -118,13 +118,13 @@ class Toy
 class ToyParts
 class Clothes
 
-impl (Toy,Present)
-impl (Clothes, Present)
-isa (Santa, Person)
-isa (Child, Person)
-asc has (Santa, Present) card[1 : *]
-note "Children often do like them more than clothes." Toy
-bi com consistsOf (Toy, ToyParts) card[1 : *]
+Toy impl Present
+Clothes impl Present
+Santa isa Person
+Child isa Person
+asc Santa has Present [1 | *]
+Toy note "Children often do like them more than clothes."
+bi com Toy consistsOf ToyParts [1 | *]
 
 @end-cls
 ```
