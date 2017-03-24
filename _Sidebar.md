@@ -5,6 +5,7 @@ Modeling Environment
 * [Editors](Editors-in-Modeling-Environment)
   * [Textual Editors](Textual-Editors-in-Modeling-Environment)
     * [Class Diagram Syntax](Class-Diagram-Syntax)
+    * [Use Case Diagram Syntax](Use-Case-Diagram-Syntax)
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
 
 [Development Environment](Development-Environment)
