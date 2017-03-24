@@ -11,9 +11,9 @@ The plugin supports the following UML diagrams:
 
 **Most important pages to start right away:**
 
-* [Installation](Papyrus Textual Diagram Provider Installation)
-* [Quick Start Guide](Quick Start Guide)
-* [Screencast](Papyrus Textual Diagram Provider Screencasts)
+* [Installation](Papyrus-Textual-Diagram-Provider-Installation)
+* [Quick Start Guide](Quick-Start-Guide)
+* [Screencast](Papyrus-Textual-Diagram-Provider-Screencasts)
 
 **Getting Help**  
 If you have any issues with Notation2Plant, feel free to use our [Issue tracking](https://github.com/Cooperate-Project/PapyrusTextualDiagramProvider/issues).
