@@ -1,11 +1,11 @@
 The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid class diagram that uses many of the mentioned features.
 
 ## General elements
-* A class diagram always starts with `@start-clsd`, ends with `@end-clsd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-clsd "My Title"`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So, the basic structure of a class diagram looks like the following example:
+* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls "My Title"`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So, the basic structure of a class diagram looks like the following example:
 ```
-   @start-clsd "My Title"
+   @start-cls "My Title"
    rootPackage RootElement
-   @end-clsd
+   @end-cls
 ```  
 * Unique keywords are used to define core UML elements such classes, associations, packages, interfaces, etc.
 * Indentation are not relevant. Everything can be formatted left-aligned. However, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
@@ -107,26 +107,9 @@ The following types of logical connections are described in the following paragr
 * For instance: `isa BMW Auto`
 * Note: Inheritance is the only exception where no identifier must be given.
 
-## Notes and Comments
-* Comments and Notes are represented as string, for instance, "This is a comment".  
-* Notes can be associated with a class, an interface or an association. 
-* They are identified by the keyword `note` 
-* Examples for simple notes associated with a class or an interface:
-  * `class Car note ["Every car has an owner"]`
-  * `interfcae I note["This is a not"]`
-* Example of a class note that contain attributes: 
-    ```
-    class A {
-      name : string
-      note [„Notiz für die Klasse“]
-    }
-    ```  
-* Example of notes associated with an association. 
-  * `isa  (BMW, Car) note["Class BMW inherit from class Car"]`
- 
 ## Example
 ```
-@start-clsd "Christmas Class Diagram"
+@start-cls "Christmas Class Diagram"
 
 rootPackage RootElement
 
@@ -137,7 +120,7 @@ abstract class Person {
 class "Santa Claus" as Santa
 class Child
 interface Present
-class Toy note["Children often do like them more than clothes"]
+class Toy
 class ToyParts
 class Clothes
 
@@ -148,5 +131,5 @@ isa (Child, Person)
 asc has (Santa, Present)  card[1:*]
 bi com consistsOf (Toy, ToyParts) card[1:*]
 
-@end-clsd
+@end-cls
 ```
