@@ -80,7 +80,7 @@ sys Bookstore{
 }
 inc (Sell, Pay)
 ```
-* Extend relationships are defined by the keyword `ext` followed by the participants given as comma separated list in brackets. The first use case defines the extending use case. The second use case is the extended use case. Additionally, the extension point that is used to extend a use case has to be given with the keyword `ep` followed by the name of the extension point in square brackets. The condition for the extension is optional and can be given with the keyword `cond` followed by the quoted condition in square brackets.
+* Extend relationships are defined by the keyword `ext` followed by the participants given as comma separated list in brackets. The first use case defines the extending use case. The second use case is the extended use case. Additionally, the extension point that is used to extend a use case has to be given with the keyword `ep` followed by the name of the extension point in square brackets. The condition for the extension is optional and can be given with the keyword `cond` followed by the quoted condition in square brackets. The extension point is defined in curly brackets after the use case definition by writing the keyword `ep` followed by the name of the extension point.
 ```
 sys Bookstore {
   uc Sell {
