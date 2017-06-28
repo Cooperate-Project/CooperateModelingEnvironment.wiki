@@ -107,3 +107,35 @@ sys Accounting note "Some other comment"
 ```
 
 ## Example
+
+```
+@start-ucd "example"
+
+rootElement RootElement
+
+act Person role[human]
+act Customer
+act Salesman note "Person that sells books"
+act CashDesk role[machine]
+
+sys Bookstore {
+	note "Plain old book store"
+	uc sell
+	uc pay {
+		ep paymentMethod
+	}
+
+	uc payByCard note "Supports credit and debit cards"
+	uc payByCash
+}
+
+isa (Customer, Person)
+isa (Salesman, Person)
+inc (sell, pay)
+ext (payByCard, pay) ep[paymentMethod] cond["Customer wants to pay by card"]
+ext (payByCash, pay) ep[paymentMethod] cond["Customer wants to pay by cash"]
+iac (Customer, sell) card[0..1 :0..1]
+iac (Salesman, sell) card[0..*]
+
+@end-ucd
+```
