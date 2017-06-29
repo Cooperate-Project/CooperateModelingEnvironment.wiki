@@ -33,4 +33,7 @@ The content of the `<message>` tag is the text presented to the user in the Prob
 
 The most notable properties of constraint are `severity` and `mode`. If `mode` is `Live`, the constraint will be validated on every change in the model. In `Batch` mode, the constraint is only considered if the user explicitly validates the model and when the model is saved (the latter is only due to our custom save mechanism). Generally a Cooperate Constraint should be a `Live` constraints, so that the user gets immediate feedback if he violates some constraints. When in `Live` mode, the severity `ERROR` reverts any change, that violate the constraint. `WARNING` only shows a message dialog, informing the user about the violation. Note, that the `mode` affects the behaviour of the `severity`. But in any case, a failed constraint prevents that the model is saved.
 
-The `target` of a constraint is a class. It must be in the namespace of the ConstraintProvider. Thus in our case a class in the http://www.eclipse.org/uml2/5.0.0/UML model. The constraint is only validated against instances of this class. This is a usefull mean to filter out irrelevant objects, and keep the constraint itself clean.
+The `target` of a constraint is a class. It must be in the namespace of the ConstraintProvider. Thus in our case a class in the `http://www.eclipse.org/uml2/5.0.0/UML model`. The constraint is only validated against instances of this class. This is a usefull mean to filter out irrelevant objects, and keep the constraint itself clean.
+
+## Miscellaneous
+For other examples and further possibilities of customization, look at the [Papyrus Customization Guide](https://wiki.eclipse.org/Papyrus_for_Information_Modeling/Customization_Guide).
