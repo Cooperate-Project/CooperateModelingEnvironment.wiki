@@ -8,6 +8,7 @@ Modeling Environment
     * [Class Diagram Syntax](Class-Diagram-Syntax)
     * [Use Case Diagram Syntax](Use-Case-Diagram-Syntax)
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
+  * [Focus Transfer](Focus-Transfer)
 
 [Development Environment](Development-Environment)
 * [Technical Evaluation](Technical-Evaluation)
