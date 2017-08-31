@@ -9,6 +9,8 @@ You can create a project by using the accoring wizard:
 * In the `Cooperate` category, select `Cooperate Project`
 * Define a name for the new project
 * Enter the connection properties to your CDO server
+** Only the host, ports, and repository name are required
+** The username and passwort are not required
 
 A new project appears in the package explorer. It should contain two folders.
 * The `models` folder will contain your diagrams.
