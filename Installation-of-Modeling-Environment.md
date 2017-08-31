@@ -5,7 +5,7 @@ The Cooperate Modeling Environment is available via our update sites:
 | Releases      | https://cooperate-project.github.io/updatesite/release/  |
 | Snapshots     | https://cooperate-project.github.io/updatesite/snapshot/ |
 
-The release update site contains fairly stable builds intended for public testing or productive usage (later). The snapshot update site contains most recent builds and are likely less stable than the release versions.
+The release update site contains fairly stable builds intended for public testing or productive usage (later). The snapshot update site contains most recent builds and are likely less stable than the release versions. You can [switch between these repositories](Switching-between-Release-and-Snapshot-Repositories) which requires some effort.
 
 In this manual, we assume that the Cooperate Model Repository is already installed and running. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
 
