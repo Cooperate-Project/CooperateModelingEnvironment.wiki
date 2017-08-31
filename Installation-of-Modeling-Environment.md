@@ -17,7 +17,7 @@ In order to install the Modeling Environment, please adhere to the following ste
   * Paste one of the update site (Releases or Snapshots; both URLs are given at the top of this Wiki page) in the input field location
   * Press `OK` to close the dialog `Add Repository`
 * Now select the (newly created) update site from the select box `Work with`
-* Select the item "Cooperate Modeling Environment". Do not enable the items "External Dependencies". 
+* Select the item/category "Cooperate Modeling Environment". Do not enable the items "External Dependencies". 
 * Ensure you have enabled the option `Contact all update sites during install to find required software`
 * Click on `Next` to review the extensions to be installed
 * Agree on the licence terms and click `Finish`.
