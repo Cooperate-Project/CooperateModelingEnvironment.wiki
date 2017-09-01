@@ -15,7 +15,7 @@ The editors provide state of the art editing support as described below.
 The problems view provides information about errors in the diagram. Errors are shown as soon as they occur in the editor. Saving the broken model is not required. This is different compared to the Java problems view, for which you have to save the document in order to see the issues. Jumping from the issue to the corresponding location the text editor is possible.
 
 ### Quick Fixes
-Quick fixes provide automated repairments of issues in the diagram. Quick fixes do not exist for all issues but for the most common issues. The most common issue is creating an element in the text editor. If the element has never been created before, the editor will issue an error stating that the respective UML element could not be found. A quick fix allows creating the element. Afterwards, the error will vanish.
+Quick fixes provide automated repairments of issues in the diagram. Quick fixes do not exist for all issues but for the most common issues. The most common task is creating an element in the text editor. If the element has never been created before, the editor will issue an error stating that the respective UML element could not be found. A quick fix allows creating the element. Afterwards, the error will vanish.
 
 ### Error Notification
 The textual editors provide the capability to issue an audio notification when moving the cursor in an area containing an issue. By default, this functionality is disabled. Users can active the notification in the Eclipse preferences. When running Windows, the setting can be found via `Window - Preferences - Cooperate`. On the preference page, users can choose one of three options:
