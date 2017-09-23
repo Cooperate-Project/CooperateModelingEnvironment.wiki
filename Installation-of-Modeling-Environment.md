@@ -5,7 +5,7 @@ The Cooperate Modeling Environment is available via our update sites:
 | Releases      | https://cooperate-project.github.io/updatesite/release/  |
 | Snapshots     | https://cooperate-project.github.io/updatesite/snapshot/ |
 
-The release update site contains fairly stable builds intended for public testing or productive usage (later). The snapshot update site contains most recent builds and are likely less stable than the release versions. You can [switch between these repositories](Switching-between-Release-and-Snapshot-Repositories) which requires some effort.
+The release update site contains fairly stable builds intended for public testing or productive usage (later). The snapshot update site contains most recent builds and are likely less stable than the release versions. You can [switch between these repositories](Switching-between-Release-and-Snapshot-Repositories) which requires some effort. For information about new features or bug fixes regarding a specific version, you can refer to the [release notes](https://github.com/Cooperate-Project/CooperateModelingEnvironment/releases).
 
 In this manual, we assume that the Cooperate Model Repository is already installed and running. It is necessary to store diagrams. In order to use the modeling environment, a repository has to be available to connect to. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
 
