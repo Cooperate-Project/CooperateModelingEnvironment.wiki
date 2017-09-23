@@ -7,7 +7,7 @@ The Cooperate Modeling Environment is available via our update sites:
 
 The release update site contains fairly stable builds intended for public testing or productive usage (later). The snapshot update site contains most recent builds and are likely less stable than the release versions. You can [switch between these repositories](Switching-between-Release-and-Snapshot-Repositories) which requires some effort.
 
-In this manual, we assume that the Cooperate Model Repository is already installed and running. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
+In this manual, we assume that the Cooperate Model Repository is already installed and running. It is necessary to store diagrams. In order to use the modeling environment, a repository has to be available to connect to. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
 
 In order to install the Modeling Environment, please adhere to the following steps:
 * Download and run [Eclipse Oxygen](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr). NOTE: You can use any Eclipse edition but the Modeling Tools Edition is favourable.
