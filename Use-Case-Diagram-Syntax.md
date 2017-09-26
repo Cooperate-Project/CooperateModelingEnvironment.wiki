@@ -57,6 +57,7 @@ iac (Person, Sell)
 ```
 iac (Person, Sell) card[2:1]
 ```
+  * Notes: The default cardinality is 0..1
 
 ## Generalizations
 * Generalizations are possible between actors and use cases. Generalizations start with the keyword `isa` followed by the participants given as comma separated list in brackets. The specific element is given first. The general element is given second.
