@@ -89,6 +89,7 @@ The following types of logical connections are described in the following paragr
 * Cardinalities are placed right after the operands. They are defined by the keyword card. Respective attributes are written in squared bracket and separated with colon. For instance: 
   * `asc has (customer, account) card[1:*]`.
   * Notes: The order of the attributes corresponds to the oder of the operands of the association. 
+  * Notes: The default cardinality is 0..1
 
 * Roles are placed right after the operands. They are defined by the keyword role. Respective attributes are written in squared bracket and separated with comma. For instance: 
   * `asc has (customer, account) role[Owner, _]`.
