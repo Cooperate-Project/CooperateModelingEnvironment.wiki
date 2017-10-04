@@ -1,7 +1,7 @@
 This page contains all required information in order to contribute to the Cooperate modeling environment.
 
 ## Setup
-* Download Eclipse Neon.3 Modeling Edition
+* Download Eclipse Oxygen.1 Modeling Edition
 * Use the installation script from [the repository](https://github.com/Cooperate-Project/Cooperate/tree/master/releng/de.cooperateproject.modeling.dev) to install the required dependencies
 * Setup a CDO server according to the description in [the repository](https://github.com/Cooperate-Project/CooperateModelRepository)
   * This is not necessary to build the bundles but might be neccessary for testing several features
