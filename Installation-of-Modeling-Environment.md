@@ -10,7 +10,7 @@ The release update site contains fairly stable builds intended for public testin
 In this manual, we assume that the Cooperate Model Repository is already installed and running. It is necessary to store diagrams. In order to use the modeling environment, a repository has to be available to connect to. If this is not the case yet, please refer to the [installation instructions](https://github.com/Cooperate-Project/CooperateModelRepository/wiki/Installation) for the repository.
 
 In order to install the Modeling Environment, please adhere to the following steps:
-* Download and run [Eclipse Oxygen](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygenr). NOTE: You can use any Eclipse edition but the Modeling Tools Edition is favourable.
+* Download and run [Eclipse Oxygen](https://www.eclipse.org/downloads/packages/eclipse-modeling-tools/oxygen1). NOTE: You can use any Eclipse edition but the Modeling Tools Edition is favourable.
 * Add the update site URL to your Eclipse installation. One way to do this is the following: 
   * Go to `Help` - `Install New Software` - click on `Add`
   * Enter a name, e.g. Cooperate
