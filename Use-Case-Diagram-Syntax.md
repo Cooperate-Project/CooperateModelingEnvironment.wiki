@@ -16,9 +16,9 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 ```
 act SomeActor
 ```
-* You can assign a more extensive name by giving the name in quotes after the keyword. However, you have to assign a short name (so called alias) for this element by appending the keyword `as` followed by the alias. Please note that you always have to refer to the actor by its alias instead of its full name.
+* You can assign a more extensive name by giving the name in quotes after the keyword `as`. Please note that you always have to refer to the actor by its name instead of its long name.
 ```
-act "Some Actor" as SomeActor
+act SomeActor as "Some Actor"
 ```
 * The type of the actor can be specified by assignin a role to it. Available roles are `system` and `human`. In order to assign the role, add the keyword `role` after the name (or alias is used) prepended by the role name in square brackets.
 ```
@@ -39,9 +39,9 @@ sys Bookstore {
 ```
 uc Sell
 ```
-* Use cases can have more extensive names defined with quotes but need an additional alias in that case. The alias is annotated with the keyword `as`.
+* Use cases can have more extensive names defined in quotes after the keyword `as`.
 ```
-uc "Sell some goods" as sell
+uc sell as "Sell some goods"
 ```
 
 ## Associations
