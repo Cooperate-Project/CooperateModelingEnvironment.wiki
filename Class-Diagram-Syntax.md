@@ -116,7 +116,7 @@ abstract class Person {
 	name : string
 }
 
-class "Santa Claus" as Santa
+class Santa as "Santa Claus"
 class Child
 interface Present
 class Toy
