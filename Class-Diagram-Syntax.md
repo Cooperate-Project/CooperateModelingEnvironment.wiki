@@ -21,10 +21,8 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 * A class is introduced with the keyword `class` followed by a unique id. 
 * The id should not include empty spaces and should follow the CamelCase convention. For instance:
   * `class MyClass`. 
-* The id must be placed in quotation marks if empty spaces are still used. For instance: 
-  * `class "My Class"`. 
-* In terms of long class names, an alias can be put right after the id - introduced with as. For instance:
-  * `class "LongClassName" as Long`.
+* Long class names can be noted at the class with the keyword `as` followed by the long class name, which have to be given in quotes. For instance:
+  * `class Long as "LongClassName"`.
      
 * To specify the visibility of a class, the following notations must be placed before the keyword `class`:
   * `public class` or `+ class` for a public class (default, if visibility is not given)
@@ -54,7 +52,7 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 
 ## Package definition
 * To define a package, the keyword `package` in combination with a unique id is used. 
-* An alias is not allowed for the package name.
+* A long name is not allowed for the package name.
 * A package requires to define the containing elements. For instance:  
 ```
    package Package1{
