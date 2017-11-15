@@ -11,6 +11,10 @@ For instance, to put the Comment back on the palette, we have to right click on 
 
 Generally the Viewpoint can be chosen by the users themself under _Papyrus > Viewpoints Configuration_. To set the Cooperate Viewpoint by default we use the `registerCooperateConfiguration()` method in the Activator of this plug-in.
 
+A list of available items can be found in the Papyrus repository:
+* [assistant rules](http://git.eclipse.org/c/papyrus/org.eclipse.papyrus.git/tree/plugins/uml/org.eclipse.papyrus.uml.service.types/model/umldi.elementtypesconfigurations)
+* [palette tools](https://git.eclipse.org/c/papyrus/org.eclipse.papyrus.git/tree/plugins/uml/diagram/) (choose your diagram type and look for the paletteconfiguration file in the model folder)
+
 For further reference take a look at the [Papyrus Guide](https://help.eclipse.org/neon/index.jsp?topic=%2Forg.eclipse.papyrus.infra.viewpoints.doc%2Ftarget%2Fgenerated-eclipse-help%2Fviewpoints.html&cp=66_1_0_3_1).
 
 ## Property View Context
