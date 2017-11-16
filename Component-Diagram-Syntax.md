@@ -32,7 +32,7 @@ The parts of the syntax are explained in the following paragraphs.
   * `interface Auto`
 * The keyword `abstract` is not valid for `interfaces`.
 
-### Definition of attributes and methodes
+### Definition of attributes and methods
 
 * The definition of attributes and methods is placed within braces after the definition of an interface. 
 * At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
@@ -44,12 +44,24 @@ The parts of the syntax are explained in the following paragraphs.
   * Return parameters: `methodename():returnType`
   * Multiple parameters are separated with comma: `methodename(parametername:parametertyp, param:String)`
 
+* To specify the visibility of a method, the following notations must be placed before method:
+  * `public` or `+` for a public method (default, if visibility is not given)
+  * `private` or `-` for a private method
+  * `protected` or `#` for a protected method
+  * `~` for a package
+
+
 ## Interface relations
 
 * Providing an interface is defined by the keyword `provide` followed by the name of this relationship and the name of the interface that is provided.
 * Requiring an interface is defined by the keyword `require` followed by the name of this relationship and the name of the interface that is required.
 
 ## Ports
+
+* Ports are defined by the keyword `port` within a component followed by its name, the keyword `realizes` and the name of the realized property.
+* Interfaces, classes and components can be realized by a port
+* To specify the visibility of a port, the same syntax is used as for the visibility of methods.
+* To specify that the realized property is conjugated, the keyword `conjugated` or `~` is placed before their name.
 
 ## Attributes
 
