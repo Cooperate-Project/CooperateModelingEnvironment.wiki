@@ -61,7 +61,7 @@ The parts of the syntax are explained in the following paragraphs.
 * Ports are defined by the keyword `port` within a component followed by its name, the keyword `realizes` and the name of the realized property.
 * Interfaces, classes and components can be realized by a port
 * To specify the visibility of a port, the same syntax is used as for the visibility of methods.
-* To specify that the realized property is conjugated, the keyword `conjugated` or `~` is placed before their name.
+* To specify that the realized property is conjugated, the keyword `conjugated` or `~` is placed before its name.
 
 ## Attributes
 
