@@ -1,1 +1,60 @@
-TODO
+The parts of the syntax are explained in the following paragraphs. 
+
+## General elements
+* A component diagram always starts with `@start-cpd`, ends with `@end-cpd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cpd "My Title"`. So, the basic structure of a component diagram looks like the following example:
+```
+   @start-cpd "My Title"
+   @end-cpd
+```  
+* Unique keywords are used to define core UML elements such as components, classes, interfaces, etc.
+* Indentation are not relevant. Everything can be formatted left-aligned. However, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
+* The actual description of an element, e.g. a component description, is included in braces and starts right after the element identifier. It is recommended to put the opening brace on the same line as the element identifier. The closing brace shall be put on a single line to facilitate the finding of enclosed blocks:     
+```
+    component Componentname{
+
+    }
+```
+
+## Component definition
+* A component is introduced with the keyword `component` followed by a unique id. 
+* The id should not include empty spaces and should follow the CamelCase convention. For instance:
+  * `component MyComponent`.
+* The order of elements within a component is pre-defined and must be kept. At first, interface relations (provided and required interfaces) are defined, followed by ports, attributes, connectors, and packaged elements. Details of each element description is given in the subsequent sections.
+
+## Class definition
+
+* A class is introduced with the keyword `class` followed by a unique id. 
+* A class can contain [Interface relations](#Interface relations) 
+
+## Interface definition
+
+* Interfaces are defined with the keyword `interface`. For instance: 
+  * `interface Auto`
+* The keyword `abstract` is not valid for `interfaces`.
+
+### Definition of attributes and methodes
+
+* The definition of attributes and methods is placed within braces after the definition of an interface. 
+* At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
+* The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
+* To specify the visibility of attributes, or to recognized an attribute as "static" or "final", the corresponding keyword is placed before the attribute name. For instance:
+  * `final pi:float`
+* This scheme is the same for methods:
+  * Visibility: `public static main(argument: String):void`
+  * Return parameters: `methodename():returnType`
+  * Multiple parameters are separated with comma: `methodename(parametername:parametertyp, param:String)`
+
+## Interface relations
+
+* Providing an interface is defined by the keyword `provide` followed by the name of this relationship and the name of the interface that is provided.
+* Requiring an interface is defined by the keyword `require` followed by the name of this relationship and the name of the interface that is required.
+
+## Ports
+
+## Attributes
+
+## Connectors
+
+## Packaged Elements
+
+## Notes
