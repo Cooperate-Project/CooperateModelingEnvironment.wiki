@@ -7,6 +7,7 @@ Modeling Environment
   * [Textual Editors](Textual-Editors-in-Modeling-Environment)
     * [Class Diagram Syntax](Class-Diagram-Syntax)
     * [Use Case Diagram Syntax](Use-Case-Diagram-Syntax)
+    * [Component Diagram Syntax](Component-Diagram-Syntax)
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
   * [Focus Transfer](Focus-Transfer)
 
