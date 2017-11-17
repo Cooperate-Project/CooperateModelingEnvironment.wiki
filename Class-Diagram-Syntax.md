@@ -1,17 +1,16 @@
 The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid class diagram that uses many of the mentioned features.
 
 ## General elements
-* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls "My Title"`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So, the basic structure of a class diagram looks like the following example:
+* A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls "My Title"`. In the second place, the default package “RootElement” can be declared with `rootPackage RootElement`. If the name of the default package is `RootElement`, this entry will be omitted. So, the basic structure of a class diagram looks like the following example:
 ```
    @start-cls "My Title"
-   rootPackage RootElement
    @end-cls
 ```  
 * Unique keywords are used to define core UML elements such classes, associations, packages, interfaces, etc.
 * Indentation are not relevant. Everything can be formatted left-aligned. However, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
 * The actual description of an element, e.g. a class description, is included in braces and starts right after the element identifier. It is recommended to put the opening brace on the same line as the element identifier. The closing brace shall be put on a single line to facilitate the finding of enclosed blocks:     
 ```
-    class Classname{
+    class Classname {
 
     }
 ```
