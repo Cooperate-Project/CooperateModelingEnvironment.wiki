@@ -4,7 +4,6 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 * A use case diagram always starts with `@start-uscd`, ends with `@end-uscd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-uscd "My Use Cases"`. In the second place, the default package “RootElement” must be declared with `rootPackage RootElement`. So, the basic structure of a use case diagram looks like the following example:
 ```
    @start-uscd "My Use Cases"
-   rootPackage RootElement
    @end-uscd
 ```  
 * Unique identifiers are used to define core UML elements, for instance, classes, associations, packages, interfaces, etc.
@@ -60,26 +59,27 @@ iac (Person, Sell) card[2:1]
   * Notes: The default cardinality is 0..1
 
 ## Generalizations
-* Generalizations are possible between actors and use cases. Generalizations start with the keyword `isa` followed by the participants given as comma separated list in brackets. The specific element is given first. The general element is given second.
+* Generalizations are possible between actors and use cases. Generalizations start with the keyword `isa` followed by the participants given as comma separated list in brackets. The specific element is given first. The general element is given second. Generalizations between use cases are located inside the system. Generalizations between actors are located outside of the system.
 ```
 act Person
 act Salesman
 sys Bookstore {
   uc Sell
   uc SellPremium
+  isa (SellPremium, Sell)
 }
 isa (Salesman, Person)
-isa (SellPremium, Sell)
 ```
 
 ## Relationships between Use Cases
+* All relationships between use cases are located inside the system.
 * Include relationships are defined by the keyword `inc` followed by the participants given as comma separated list in brackets. The including use case is the first one, the included use case the second one.
 ```
 sys Bookstore{
   uc Sell
   uc Pay
+  inc (Sell, Pay)
 }
-inc (Sell, Pay)
 ```
 * Extend relationships are defined by the keyword `ext` followed by the participants given as comma separated list in brackets. The first use case defines the extending use case. The second use case is the extended use case. Additionally, the extension point that is used to extend a use case has to be given with the keyword `ep` followed by the name of the extension point in square brackets. The condition for the extension is optional and can be given with the keyword `cond` followed by the quoted condition in square brackets. The extension point is defined in curly brackets after the use case definition by writing the keyword `ep` followed by the name of the extension point.
 ```
@@ -88,8 +88,8 @@ sys Bookstore {
     ep Wrapping
   }
   uc WrapAsPresent
+  ext (WrapAsPresent, Sell) ep[Wrapping] cond["Receiver!=Buyer"]
 }
-ext (WrapAsPresent, Sell) ep[Wrapping] cond["Receiver!=Buyer"]
 ```
 
 ## Notes
@@ -128,13 +128,13 @@ sys Bookstore {
 
 	uc payByCard note "Supports credit and debit cards"
 	uc payByCash
+        inc (sell, pay)
+        ext (payByCard, pay) ep[paymentMethod] cond["Customer wants to pay by card"]
+        ext (payByCash, pay) ep[paymentMethod] cond["Customer wants to pay by cash"]
 }
 
 isa (Customer, Person)
 isa (Salesman, Person)
-inc (sell, pay)
-ext (payByCard, pay) ep[paymentMethod] cond["Customer wants to pay by card"]
-ext (payByCash, pay) ep[paymentMethod] cond["Customer wants to pay by cash"]
 iac (Customer, sell) card[0..1 :0..1]
 iac (Salesman, sell) card[0..*]
 
