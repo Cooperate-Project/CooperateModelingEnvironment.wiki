@@ -37,8 +37,8 @@ The parts of the syntax are explained in the following paragraphs.
 * The definition of attributes and methods is placed within braces after the definition of an interface. 
 * At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
 * The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
-* To specify the visibility of attributes, or to recognized an attribute as "static" or "final", the corresponding keyword is placed before the attribute name. For instance:
-  * `final pi:float`
+* To specify the visibility of attributes, or to recognized an attribute as "static", the keyword is placed before the attribute name. For instance:
+  * `static pi:float`
 * This scheme is the same for methods:
   * Visibility: `public static main(argument: String):void`
   * Return parameters: `methodename():returnType`
@@ -65,8 +65,28 @@ The parts of the syntax are explained in the following paragraphs.
 
 ## Attributes
 
+* At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
+* The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
+* To recognize an attribute as "static", the keyword is placed before the attribute name. For instance:
+  * `static pi:float`
+
 ## Connectors
+
+* Connectors are defined by the keyword `con`, followed by the name of the connector and the connector ends in braces.
+* A connector end is a port or the port of an attribute (`attributename.portname`) within the component
 
 ## Packaged Elements
 
+* Packaged elements within a component can be interfaces, classes or components. 
+
 ## Notes
+
+* Notes can be given for components, classes and interfaces. They start with the keyword `note` followed by the quotes comment.
+* They can have a note after their name if there are no further specifications contained in curly brackets or as first entry after the curly bracket if there are further specifications.
+```
+component MyComponent {
+  note "Some comment"
+  component NestedComponent
+}
+interface MyInterface note "Some other comment"
+```
