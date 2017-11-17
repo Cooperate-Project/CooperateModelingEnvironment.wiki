@@ -109,8 +109,6 @@ The following types of logical connections are described in the following paragr
 ```
 @start-cls "Christmas Class Diagram"
 
-rootPackage RootElement
-
 abstract class Person {
 	name : string
 }
