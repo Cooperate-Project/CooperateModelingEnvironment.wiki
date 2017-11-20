@@ -3,8 +3,8 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 ## General elements
 * A class diagram always starts with `@start-cls`, ends with `@end-cls`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cls "My Title"`. In the second place, the default package “RootElement” can be declared with `rootPackage RootElement`. If the name of the default package is `RootElement`, this entry will be omitted. So, the basic structure of a class diagram looks like the following example:
 ```
-   @start-cls "My Title"
-   @end-cls
+   @start-clsd "My Title"
+   @end-clsd
 ```  
 * Unique keywords are used to define core UML elements such classes, associations, packages, interfaces, etc.
 * Indentation are not relevant. Everything can be formatted left-aligned. However, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
@@ -107,7 +107,7 @@ The following types of logical connections are described in the following paragr
 
 ## Example
 ```
-@start-cls "Christmas Class Diagram"
+@start-clsd "Christmas Class Diagram"
 
 abstract class Person {
 	name : string
@@ -127,5 +127,5 @@ isa (Child, Person)
 asc has (Santa, Present)  card[1:*]
 bi com consistsOf (Toy, ToyParts) card[1:*]
 
-@end-cls
+@end-clsd
 ```
