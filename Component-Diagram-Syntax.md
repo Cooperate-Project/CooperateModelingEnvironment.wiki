@@ -19,17 +19,22 @@ The parts of the syntax are explained in the following paragraphs.
 * A component is introduced with the keyword `component` followed by a unique id. 
 * The id should not include empty spaces and should follow the CamelCase convention. For instance:
   * `component MyComponent`.
+* Long component names can be noted at the component with the keyword `as` followed by the long component name, which has to be given in quotes. For instance:
+  * `component Long as "LongComponentName"`.
 * The order of elements within a component is pre-defined and must be kept. At first, interface relations (provided and required interfaces) are defined, followed by ports, attributes, connectors, and packaged elements. Details of each element description is given in the subsequent sections.
 
 ## Class definition
 
 * A class is introduced with the keyword `class` followed by a unique id. 
+* * Long class names can be noted at the class with the keyword `as` followed by the long class name, which have to be given in quotes. For instance:
+  * `class Long as "LongClassName"`.
 * A class can contain [Interface relations](#Interface relations) 
 
 ## Interface definition
 
 * Interfaces are defined with the keyword `interface`. For instance: 
   * `interface Auto`
+* Attributes and methods are equally defined as for classes.
 * The keyword `abstract` is not valid for `interfaces`.
 
 ### Definition of attributes and methods
@@ -43,11 +48,12 @@ The parts of the syntax are explained in the following paragraphs.
   * Visibility: `public static main(argument: String):void`
   * Return parameters: `methodename():returnType`
   * Multiple parameters are separated with comma: `methodename(parametername:parametertyp, param:String)`
-
-* To specify the visibility of a method, the following notations must be placed before method:
-  * `public` or `+` for a public method (default, if visibility is not given)
-  * `private` or `-` for a private method
-  * `protected` or `#` for a protected method
+* To specify a method to be abstract, the keyword abstract is placed between the keyword method and the visibility. For instance:
+  * `private abstract myMethod() : void` 
+* To specify the visibility of a method or attribute, the following notations must be placed before them:
+  * `public` or `+` for a public method or attribute (default, if visibility is not given)
+  * `private` or `-` for a private method or attribute
+  * `protected` or `#` for a protected method or attribute
   * `~` for a package
 
 
