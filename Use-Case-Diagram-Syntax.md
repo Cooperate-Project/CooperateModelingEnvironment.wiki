@@ -135,8 +135,8 @@ sys Bookstore {
 
 isa (Customer, Person)
 isa (Salesman, Person)
-iac (Customer, sell) card[0..1 :0..1]
-iac (Salesman, sell) card[0..*]
+iac (Customer, Bookstore.sell) card[0..1 :0..1]
+iac (Salesman, Bookstore.sell) card[0..*]
 
 @end-ucd
 ```
