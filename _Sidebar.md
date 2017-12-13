@@ -20,6 +20,7 @@ Modeling Environment
 * Development Notes
   * [Papyrus Customization](Customization-of-the-Papyrus-Editor)
   * [Textual Editor Implementation](Implementing-a-Textual-Editor)
+  * [Wizard Accessibility](Wizard-Accessibility)
 
 Tools
 * [Papyrus Textual Diagram Provider](Papyrus-Textual-Diagram-Provider)
