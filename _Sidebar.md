@@ -10,6 +10,7 @@ Modeling Environment
     * [Component Diagram Syntax](Component-Diagram-Syntax)
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
   * [Focus Transfer](Focus-Transfer)
+  * [Exporting Diagrams as Image](Exporting-Diagrams-as-Image)
 
 [Development Environment](Development-Environment)
 * [Technical Evaluation](Technical-Evaluation)
