@@ -69,12 +69,10 @@ The parts of the syntax are explained in the following paragraphs.
 * To specify the visibility of a port, the same syntax is used as for the visibility of methods.
 * To specify that the realized property is conjugated, the keyword `conjugated` or `~` is placed before its name.
 
-## Attributes
+## Attributes in Components
 
 * At first the name is given, followed by a colon, followed by the type: `attributename: attributetype`
 * The following types are supported: `string`, `int`, `double`, `boolean`, `char`, `byte`, `short`, `long`, `float`. 
-* To recognize an attribute as "static", the keyword is placed before the attribute name. For instance:
-  * `static pi:float`
 
 ## Connectors
 
