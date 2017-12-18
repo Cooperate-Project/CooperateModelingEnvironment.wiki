@@ -30,3 +30,4 @@ The outline provides a coarse-grained overview of the UML diagram. The hierarchy
 The Cooperate Modeling Environment provides the following specific textual syntaxes for the UML diagram types. The linked wiki pages provide detailed descriptions of the syntaxes.
 * [Class Diagram Syntax](Class-Diagram-Syntax)
 * [Use Case Diagram Syntax](Use-Case-Diagram-Syntax)
+* [Component Diagram Syntax](Component-Diagram-Syntax)
