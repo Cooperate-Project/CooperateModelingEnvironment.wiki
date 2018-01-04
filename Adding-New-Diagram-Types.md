@@ -7,3 +7,11 @@ In order to add support for a new diagram type, you have to do the following tas
 2. Create transformations between textual and graphical presentations
 3. Tailor the graphical editor to the limitations of the textual representation
 4. Add required UI elements
+5. Create a feature for your extension
+6. Publish your extension
+
+## Suggested Structure
+Which parts should be located in separate projects? 
+
+## Build Management
+Tycho-Template, Updatesite, Build inside Eclipse?
