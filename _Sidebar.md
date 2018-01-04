@@ -18,6 +18,7 @@ Modeling Environment
   * [Graphical Editor](Evaluation-of-Graphical-Editor)
   * [Textual Editor](Evaluation-of-Textual-Editor-Technology)
   * [Enterprise Architect Connection](Evaluation-of-Enterprise-Architect-Connector)
+* [Adding New Diagram Types](Adding-New-Diagram-Types)
 * Development Notes
   * [Papyrus Customization](Customization-of-the-Papyrus-Editor)
   * [Textual Editor Implementation](Implementing-a-Textual-Editor)
