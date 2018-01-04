@@ -6,7 +6,7 @@ In order to add support for a new diagram type, you have to do the following tas
 1. Create a textual editor
 2. Create transformations between textual and graphical presentations
 3. Tailor the graphical editor to the limitations of the textual representation
-4. Add required UI elements
+4. [Add required UI elements](Adding-Required-UI-Elements)
 5. Create a feature for your extension
 6. Publish your extension
 
