@@ -1,4 +1,4 @@
-The parts of the syntax are explained in the following paragraphs. 
+The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid use case diagram that uses many of the mentioned features.
 
 ## General elements
 * A component diagram always starts with `@start-cpd`, ends with `@end-cpd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cpd "My Title"`. So, the basic structure of a component diagram looks like the following example:
@@ -93,4 +93,32 @@ component MyComponent {
   component NestedComponent
 }
 interface MyInterface note "Some other comment"
+```
+
+## Example
+
+```
+@start-cpd "example"
+
+component CashDeskLine {
+	note "models a cash desk line"
+	require IBank BankOfTrust.Bank
+	+ port portCashDeskLine realizes CashDesk
+	con connect (portCashDeskLine,CashDesk.portCashDesk)
+	component CashDesk {
+		require IBank BankOfTrust.Bank
+		+ port portCashDesk realizes BankOfTrust.Bank
+	}
+}
+
+component BankOfTrust {
+	provide IBank Bank
+	port portBank realizes Bank
+	interface Bank {
+		maxAmount : int
+		+ handleTransaction (amount : int) : boolean
+	}
+}
+
+@end-cpd
 ```
