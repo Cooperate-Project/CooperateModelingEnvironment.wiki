@@ -28,7 +28,7 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 * A class is introduced with the keyword `class` followed by a unique id. 
 * * Long class names can be noted at the class with the keyword `as` followed by the long class name, which have to be given in quotes. For instance:
   * `class Long as "LongClassName"`.
-* A class can contain [Interface relations](#Interface relations) 
+* A class can contain [Interface relations](#Interface-relations) 
 
 ## Interface definition
 
