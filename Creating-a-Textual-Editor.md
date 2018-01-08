@@ -55,4 +55,22 @@ Next, you have to create the generator model with the same name in the `model` f
 Finally, you should generate the code for model, edit, and editor plugins with the generator model. You have to repeat this last step everytime you change the model.
 
 ## Definition of a grammar
-http://www.uml4all.net/en/syntax.html
+Before designing your grammar, please have a look at our [general syntax guidelines and existing syntaxes](http://www.uml4all.net/en/syntax.html). Additionally, you have to choose relevant elements for your diagram and omit elements that are not essential or that are rarely used.
+
+First, you should create a new Xtext project.
+* Select `Xtext Project From Existing Ecore Models` in the new wizard
+* Select the generator model you created in the step before
+* Choose your entry rule (usually you want to choose the XYDiagram element)
+* Use the project name that you used for the meta model plugin but omit the `.metamodel`
+* Use a short file extension (usually 3 digits) such as abbreviations suggested in the UML 2.5 standard Annex A
+* Use the same name like the project name but append the diagram abbreviation
+* Keep all settings regarding plugin generation as it is
+* After pressing finish, 5 projects should have been created
+
+In the next step, you can fix the errors in the generated grammar file:
+* Replace all import statements that are marked with the platform resource URI
+  * old: `import "http://www.cooperateproject.de/modeling/textual/cls/Cls" `
+  * new: `import "platform:/resource/de.cooperateproject.modeling.textual.cls.metamodel/model/cls.ecore"`
+* Delete all existing rules and start over
+
+In order to generate code from your grammar file, you have to use the MWE2 workflow. Adjust the workflow in order to generate the code required for integration in the Cooperate Modeling Environment:
