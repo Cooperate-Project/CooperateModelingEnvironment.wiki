@@ -1,7 +1,7 @@
 The parts of the syntax are explained in the following paragraphs. [At the end of the document](#example), there is a complete example of a valid use case diagram that uses many of the mentioned features.
 
 ## General elements
-* A component diagram always starts with `@start-cpd`, ends with `@end-cpd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cpd "My Title"`. So, the basic structure of a component diagram looks like the following example:
+* A component diagram always starts with `@start-cpd`, ends with `@end-cpd`, and requires to put a title in quotation marks right after the start tag, e.g. `@start-cpd "My Title"`. In the second place, the default package “RootElement” can be declared with rootPackage RootElement. If the name of the default package is RootElement, this entry will be omitted. So, the basic structure of a component diagram looks like the following example:
 ```
    @start-cpd "My Title"
    @end-cpd
