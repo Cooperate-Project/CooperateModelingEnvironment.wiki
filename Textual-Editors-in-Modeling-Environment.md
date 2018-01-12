@@ -26,6 +26,10 @@ The textual editors provide the capability to issue an audio notification when m
 ### Outline
 The outline provides a coarse-grained overview of the UML diagram. The hierarchy of model elements covers the most important aspects of the diagram and allows jumping into the according text. Users can active the `Link with Editor` option to synchronize the focus of the cursor in the text editor and the outline.
 
+### Template Usage
+There are templates for all elements in the textual editor. They can be used through pressing STRG and SPACE. Templates allow the faster creation of new elements through providing the specific keywords for each element and the possibility to select among fitting items in the diagram, e.g., if an interface needs to be specified, it shows all the existing interfaces. They are displayed context-sensitive, that means, only when the context allows the insertion of the element at this place in the editor. 
+To navigate within a template, the TAB key is used. If there is a selection, key down and up allow selecting between the alternatives. 
+
 ## Textual Syntax
 The Cooperate Modeling Environment provides the following specific textual syntaxes for the UML diagram types. The linked wiki pages provide detailed descriptions of the syntaxes.
 * [Class Diagram Syntax](Class-Diagram-Syntax)
