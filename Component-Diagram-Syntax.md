@@ -102,9 +102,10 @@ interface MyInterface note "Some other comment"
 
 component CashDeskLine {
 	note "models a cash desk line"
-	require IBank BankOfTrust.Bank
+	require IBank2 BankOfTrust.Bank
 	+ port portCashDeskLine realizes CashDesk
-	con connect (portCashDeskLine,CashDesk.portCashDesk)
+	cashDeskInstance : CashDesk
+	con connect (portCashDeskLine,cashDeskInstance)
 	component CashDesk {
 		require IBank BankOfTrust.Bank
 		+ port portCashDesk realizes BankOfTrust.Bank
