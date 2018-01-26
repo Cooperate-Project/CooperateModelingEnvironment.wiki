@@ -27,7 +27,7 @@ component Componentname {
 * A class is introduced with the keyword `class` followed by a unique id. 
   * Long class names can be noted at the class with the keyword `as` followed by the long class name, which have to be given in quotes. For instance:
   * `class Long as "LongClassName"`.
-* A class can contain [Interface relations](#interface-relations) 
+* A class can contain [interface relations](#interface-relations) 
 
 ## Interface definition
 
