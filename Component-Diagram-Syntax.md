@@ -10,9 +10,8 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 * Indentation are not relevant. Everything can be formatted left-aligned. However, spaces are relevant to distinguish between elements. Strings are not restricted in length and must be put in quotation marks. 
 * The actual description of an element, e.g. a component description, is included in braces and starts right after the element identifier. It is recommended to put the opening brace on the same line as the element identifier. The closing brace shall be put on a single line to facilitate the finding of enclosed blocks:     
 ```
-    component Componentname{
-
-    }
+component Componentname {
+}
 ```
 
 ## Component definition
@@ -21,21 +20,22 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
   * `component MyComponent`.
 * Long component names can be noted at the component with the keyword `as` followed by the long component name, which has to be given in quotes. For instance:
   * `component Long as "LongComponentName"`.
-* The order of elements within a component is pre-defined and must be kept. At first, interface relations (provided and required interfaces) are defined, followed by ports, attributes, connectors, and packaged elements. Details of each element description is given in the subsequent sections.
+* The order of elements within a component is pre-defined and must be kept. At first, [interface relations](#interface-relations) (provided and required interfaces) are defined, followed by ports, attributes, connectors, and packaged elements. Details of each element description is given in the subsequent sections.
 
 ## Class definition
 
 * A class is introduced with the keyword `class` followed by a unique id. 
   * Long class names can be noted at the class with the keyword `as` followed by the long class name, which have to be given in quotes. For instance:
   * `class Long as "LongClassName"`.
-* A class can contain [Interface relations](#Interface-relations) 
+* A class can contain [Interface relations](#interface-relations) 
 
 ## Interface definition
 
 * Interfaces are defined with the keyword `interface`. For instance: 
   * `interface Auto`
-* Attributes and methods are equally defined as for classes.
-* The keyword `abstract` is not valid for `interfaces`.
+* Long interface names can be noted at the class with the keyword `as` followed by the long interface name, which have to be given in quotes. For instance:
+  * `interface Long as "Long Interface Name"`.
+* Interfaces can hold attributes and methods (see below)
 
 ### Definition of attributes and methods
 
@@ -48,7 +48,7 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
   * Visibility: `public static main(argument: String):void`
   * Return parameters: `methodename():returnType`
   * Multiple parameters are separated with comma: `methodename(parametername:parametertyp, param:String)`
-* To specify a method to be abstract, the keyword abstract is placed between the keyword method and the visibility. For instance:
+* To specify a method to be abstract, the keyword `abstract` is placed between the keyword method and the visibility. For instance:
   * `private abstract myMethod() : void` 
 * To specify the visibility of a method or attribute, the following notations must be placed before them:
   * `public` or `+` for a public method or attribute (default, if visibility is not given)
@@ -60,7 +60,25 @@ The parts of the syntax are explained in the following paragraphs. [At the end o
 ## Interface relations
 
 * Providing an interface is defined by the keyword `provide` followed by the name of this relationship and the name of the interface that is provided.
+```
+class MyComponentPortType {
+  provide payment IPayment
+}
+```
+
 * Requiring an interface is defined by the keyword `require` followed by the name of this relationship and the name of the interface that is required.
+```
+class MyComponentPortType {
+  require bankAccount IBankAccount
+}
+```
+
+* You can use an alias introduced by the keyword `as` to define a long name for the interface relation
+```
+class MyComponentPortType {
+  provide payment as "Payment Provider" IPayment
+}
+```
 
 ## Ports
 
