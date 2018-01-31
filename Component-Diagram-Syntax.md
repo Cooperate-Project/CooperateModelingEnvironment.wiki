@@ -154,7 +154,7 @@ component CashDeskLine {
 	require IBank2 BankOfTrust.Bank
 	+ port portCashDeskLine realizes CashDesk
 	cashDeskInstance : CashDesk
-	con connect (portCashDeskLine,cashDeskInstance)
+	con connect (portCashDeskLine,cashDeskInstance.portCashDesk)
 	component CashDesk {
 		require IBank BankOfTrust.Bank
 		+ port portCashDesk realizes BankOfTrust.Bank
