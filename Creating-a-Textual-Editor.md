@@ -226,12 +226,29 @@ The editor detects the UML model to be used via the file name of the textual dia
 
 You can create the UML model by using the Papyrus diagram editor or manually. If you create the model manually, insert an element of type `Model` with the name `RootElement` as the root of the whole model. All other elements have to be nested below this root element.
 
-In order to reuse the information of the UML model, we have to perform two steps:
+A state calculator handles one concrete element type. If an element has more than one type (because of inheritance in the ecore model), the state calculators for every supertype of this element will be executed as well in arbitrary order. The order can, however, be influenced by the individual processors. They can define types that have to be processed before they can be executed. In a similar fashion, they can define types that shall not be executed anymore because they provide the same/modified functionality.
+
+We will illustrate this with the following artificial example. Let's assume, there is a class `Class` that inherits from `Classifier`, which inherits from `UMLReferencingElement`. Additionally, `Class` inherits from `VisibilityHavingElement`. The state calculators of these classes define the following relationships:
+* `Class` requires `UMLReferencingElement` to be processed earlier
+* `VisibilityHavingElement` requires `Classifier` to be processed earlier
+* `Class` replaces `Classifier`
+
+![Inheritance hierarchy of model classes including dependencies and replacements](https://cdn.rawgit.com/wiki/Cooperate-Project/CooperateModelingEnvironment/img/stateCalculators_dependencies.svg)
+
+The resulting order of processor execution will be
+1. `UMLReferencingElement`
+2. `Class`
+3. `VisibilityHavingElement`
+`Classifier` will not be executed anymore because it has been replaced by `Class`. The dependency from `VisibilityHavingElement` to `Classifier` has been redirected to `Class`.
+
+![Resulting state calculator hierarchy](https://cdn.rawgit.com/wiki/Cooperate-Project/CooperateModelingEnvironment/img/stateCalculators_graph.svg)
+
+In order to reuse the information of the UML model, we have to perform three steps:
 1. Mark the feature containing the information transient in the meta model
 2. Provide state calculators that allow deriving the value of the feature from the UML model
 3. Tell the textual editor that the feature shall still be shown in the text
 
-In general, you should be able to derive all features from the UML model except the containment references.
+In general, you should be able to derive all features from the UML model except the containment references. Have a look at the state calculators in the `de.cooperateproject.modeling.textual.common.derivedstate` package because they already handle many common tasks such as names.
 
 ### Meta Model Modification ###
 The meta model modification is straight forward.
@@ -241,17 +258,49 @@ The meta model modification is straight forward.
 * Regenerate the model code after your change
 
 ### Creating State Calculators ###
+All calculators have to implement the `IAtomicDerivedStateProcessor` interface. This interface has four methods, which perform the actual state calculation, return the processable type, define the requirements and replacements of the state calculator. It is beneficial to use the base class `AtomicDerivedStateProcessorBase` because it handles type-related issues automatically.
+
+The sceleton of a state calculator looks like the following example:
+```
+@Applicability(applicabilities = DerivedStateProcessorApplicability.CALCULATION)
+public class ImplementationCalculator extends AtomicDerivedStateProcessorBase<Implementation> {
+
+    public ImplementationCalculator() {
+        super(Implementation.class);
+    }
+
+    @Override
+    protected void applyTyped(Implementation object) {
+        ...
+    }
+
+    @Override
+    public Collection<java.lang.Class<? extends EObject>> getReplacements() {
+        return Arrays.asList(UMLReferencingElement.class);
+    }
+
+}
+```
+You have to set the type parameter of the base class `AtomicDerivedStateProcessorBase` to the concrete type you want to process. You have to pass the class of this type to the super constructor to allow automated type checking. The constructor of your state calculator must not contain any parameters. Afterwards, you implement the method `applyTyped`. You can specify replacements (as shown in the case above) and requirements by overriding the base class methods. You always pass the class object of the required/replaced type instead of the class of the processor. To specify the type of calculator, you have to place the annotation `@Applicability` before the class declaration. We will learn about the different types later.
+
+After implementing the calculator, you have to register it via the Eclipse extension point mechanism. Simply add a new extension to the extension point `de.cooperateproject.modeling.textual.xtext.runtime.derivedstate.processor` via the Manifest or Plugin editor of the containing plugin. Select the newly created calculator as the class of the extension.
+
+In the following sections, you will learn about the concrete state calculator types.
+
+#### State Initializers ####
+State Initializers are called after opening the diagram. They initialize the values of the features based on the values of the UML model. You can assume that the reference to the UML model element is set in this state because the diagram has been restored from the persisted version that requires these references to be set.
+
+
+
 There are three types of state calculators:
 
-**State Initializers** are called after opening the diagram. They initialize the values of the features based on the values of the UML model.
+
 
 **State Calculators** are called after every edit operation in the editor. They recalculate values of the features and adjust them if required by the changes.
 
 **State Removers** are called before persisting and merging the diagram and remove values of features that can be recalculated based on the UML model.
 
-A state calculator handles one concrete element type. If an element has more than one type (because of inheritance in the ecore model), the state calculators for every supertype of this element will be executed as well in arbitrary order. The order can, however, be influenced by the individual processors. They can define types that have to be processed before they can be executed. In a similar fashion, they can define types that shall not be executed anymore because they provide the same/modified functionality.
 
-![Dependencies](img/stateCalculators_dependencies.svg)
 
-All calculators have to implement the `IAtomicDerivedStateProcessor` interface. This interface has four methods, which perform the actual state calculation, return the processable type, define the requirements and replacements of the state calculator.
+In almost all cases, you want to specify a dependency to `UMLReferencingElement` for state calculators because it calculates the reference to the corresponding UML element. Without this reference, you cannot reuse the information from the UML model element. You, however, have to replace `UMLReferencingElement` if your element cannot be uniquely identified by name. For instance, generalizations between classes usually do not have a name. Therefore, you have to implement your own reference calculation logic in that case.
 
