@@ -251,7 +251,7 @@ There are three types of state calculators:
 
 A state calculator handles one concrete element type. If an element has more than one type (because of inheritance in the ecore model), the state calculators for every supertype of this element will be executed as well in arbitrary order. The order can, however, be influenced by the individual processors. They can define types that have to be processed before they can be executed. In a similar fashion, they can define types that shall not be executed anymore because they provide the same/modified functionality.
 
-![Dependencies](./img/stateCalculators_dependencies.svg)
+![Dependencies](img/stateCalculators_dependencies.svg)
 
 All calculators have to implement the `IAtomicDerivedStateProcessor` interface. This interface has four methods, which perform the actual state calculation, return the processable type, define the requirements and replacements of the state calculator.
 
