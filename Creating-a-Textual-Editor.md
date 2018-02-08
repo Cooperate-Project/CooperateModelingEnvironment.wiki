@@ -233,7 +233,7 @@ We will illustrate this with the following artificial example. Let's assume, the
 * `VisibilityHavingElement` requires `Classifier` to be processed earlier
 * `Class` replaces `Classifier`
 
-![Inheritance hierarchy of model classes including dependencies and replacements](https://cdn.rawgit.com/wiki/Cooperate-Project/CooperateModelingEnvironment/img/stateCalculators_dependencies.svg)
+![Inheritance hierarchy of model classes including dependencies and replacements](https://cooperate-project.github.io/hosting/wiki/img/stateCalculators_dependencies.svg)
 
 The resulting order of processor execution will be
 1. `UMLReferencingElement`
@@ -241,7 +241,7 @@ The resulting order of processor execution will be
 3. `VisibilityHavingElement`
 `Classifier` will not be executed anymore because it has been replaced by `Class`. The dependency from `VisibilityHavingElement` to `Classifier` has been redirected to `Class`.
 
-![Resulting state calculator hierarchy](https://cdn.rawgit.com/wiki/Cooperate-Project/CooperateModelingEnvironment/img/stateCalculators_graph.svg)
+![Resulting state calculator hierarchy](https://cooperate-project.github.io/hosting/wiki/img/stateCalculators_graph.svg)
 
 In order to reuse the information of the UML model, we have to perform three steps:
 1. Mark the feature containing the information transient in the meta model
