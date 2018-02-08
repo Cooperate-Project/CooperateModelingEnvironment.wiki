@@ -216,4 +216,42 @@ After generating the plugins required for the textual editor, you have to adjust
 
 Afer these changes, you can complete your grammar (and meta model). You can always test the editor after executing the MWE2 workflow, starting a new Eclipse instance, and creating an empty file ending with the file extension you specified.
 
+
 ## Implementation of State Calculators
+In order to reduce the duplicated information between the textual and the graphical diagram, we aim for storing a piece of information only once. We can achieve this by leveraging the information stored in a central UML model that is shared between both diagram types.
+
+The editor detects the UML model to be used via the file name of the textual diagram. In order to work properly, the default detection mechanism (see class `ConventionalUMLUriFinder`) requires the name of the textual diagram to match `model - textual.ext`, where `model` is the file name of the UML model without extension, `textual` is an arbitrary string (not containing - characters), and ext is the extension you configured above. A valid combination in case of the class diagram looks like this:
+* `someUMLModel.uml`
+* `someUMLModel - someTextualDiagramName.cls`
+
+You can create the UML model by using the Papyrus diagram editor or manually. If you create the model manually, insert an element of type `Model` with the name `RootElement` as the root of the whole model. All other elements have to be nested below this root element.
+
+In order to reuse the information of the UML model, we have to perform two steps:
+1. Mark the feature containing the information transient in the meta model
+2. Provide state calculators that allow deriving the value of the feature from the UML model
+3. Tell the textual editor that the feature shall still be shown in the text
+
+In general, you should be able to derive all features from the UML model except the containment references.
+
+### Meta Model Modification ###
+The meta model modification is straight forward.
+* Open the meta model using the ecore editor
+* Find the attribute you want to be derived from the UML model
+* In the properties view, set the value of `Transient` to `true`
+* Regenerate the model code after your change
+
+### Creating State Calculators ###
+There are three types of state calculators:
+
+**State Initializers** are called after opening the diagram. They initialize the values of the features based on the values of the UML model.
+
+**State Calculators** are called after every edit operation in the editor. They recalculate values of the features and adjust them if required by the changes.
+
+**State Removers** are called before persisting and merging the diagram and remove values of features that can be recalculated based on the UML model.
+
+A state calculator handles one concrete element type. If an element has more than one type (because of inheritance in the ecore model), the state calculators for every supertype of this element will be executed as well in arbitrary order. The order can, however, be influenced by the individual processors. They can define types that have to be processed before they can be executed. In a similar fashion, they can define types that shall not be executed anymore because they provide the same/modified functionality.
+
+![Dependencies](./img/stateCalculators_dependencies.svg)
+
+All calculators have to implement the `IAtomicDerivedStateProcessor` interface. This interface has four methods, which perform the actual state calculation, return the processable type, define the requirements and replacements of the state calculator.
+
