@@ -1,9 +1,9 @@
 The goal of this page is to create a textual editor for a chosen diagram type that you can integrate in the Cooperate Modeling Environment. The required steps include
-* Definition and implementation of a [grammar](#definition-of-a-grammar) and a [meta model](#definition-of-a-meta-model)
-* [Implementation of state calculators](#implementation-of-state-calculators)
-* Implementation of automated issue resolutions
-* Implementation of outline
-* Implementation of comparator for CDO
+1. Definition and implementation of a [grammar](#definition-of-a-grammar) and a [meta model](#definition-of-a-meta-model)
+2. [Implementation of state calculators](#implementation-of-state-calculators)
+3. Implementation of automated issue resolutions
+4. Implementation of outline
+5. Implementation of comparator for CDO
 
 ## Foundations
 * [Xtext](https://www.eclipse.org/Xtext/documentation/index.html)
@@ -22,8 +22,9 @@ The meta model defines the structure of the information displayed in your textua
 First of all, you have to create a new plugin project:
 
 * Create a plugin project that will include the meta model (it is best practice to name the project ...activity.metamodel if you create a meta model for an activity diagram)
-* Create a new folder `model`
-* Add a dependency to `de.cooperateproject.modeling.textual.common.metamodel`
+  * Choose Eclilpse as the target platform in the wizard and do not change the default version
+  * Create a new folder `model`
+  * Add a dependency to `de.cooperateproject.modeling.textual.common.metamodel`
 
 Afterwards, you can create the meta model in the `model` folder:
 * Set the name, ns prefix and ns uri of the root package
