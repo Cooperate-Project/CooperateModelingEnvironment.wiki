@@ -28,11 +28,11 @@ First of all, you have to create a new plugin project:
 
 Afterwards, you can create the meta model in the `model` folder:
 * Set the name, ns prefix and ns uri of the root package
-* For every non-artificial parser rule in your grammar, create a concrete EClass
-* For every feature in your grammar, create an according EStructuralFeature
 * Load the textual commons resource
   * If the textual commons meta model is installed, use the registered packages and look for `http://www.cooperateproject.de/modeling/textual/commons`
   * If the textual commons meta model is located in your workspace, use the workspace browser and select the ecore model
+* For every non-artificial parser rule in your grammar, create a concrete EClass
+* For every feature in your grammar, create an according EStructuralFeature
 * Use the base classes of the textual commons meta model whenever possible
   * Every concrete EClass that has a counterpart in the UML meta model has to (transitively) extend the UMLReferencingElement EClass
 * Add interfaces, abstract classes, and relations to improve the structure of your meta model (e.g. to introduce reasonable inheritance structures)
@@ -53,7 +53,7 @@ Next, you have to create the generator model with the same name in the `model` f
 * Open the generator model in a text editor
   * For all entries in the `usedGenPackages` attribute, replace `../../` with `platform:/plugin/`
 
-Finally, you should generate the code for model, edit, and editor plugins with the generator model. You have to repeat this last step everytime you change the model.
+Finally, you should generate the code for model, edit, and editor plugins with the generator model. You have to regenerate the code everytime you change the model.
 
 ## Definition of a grammar
 Before designing your grammar, please have a look at our [general syntax guidelines and existing syntaxes](http://www.uml4all.net/en/syntax.html). Additionally, you have to choose relevant elements for your diagram and omit elements that are not essential or that are rarely used.
@@ -69,12 +69,12 @@ First, you should create a new Xtext project.
 * After pressing finish, 5 projects should have been created
 
 In the next step, you can fix the errors in the generated grammar file:
+* Delete all existing rules and start over
 * Replace all import statements that are marked with the platform resource URI
   * old: `import "http://www.cooperateproject.de/modeling/textual/cls/Cls" `
   * new: `import "platform:/resource/de.cooperateproject.modeling.textual.cls.metamodel/model/cls.ecore"`
-* Delete all existing rules and start over
 
-In order to generate code from your grammar file, you have to use the MWE2 workflow. Adjust the workflow in order to generate the code required for integration in the Cooperate Modeling Environment. You can use the template given below:
+In order to generate code from your grammar file, you have to use the MWE2 workflow. Adjust the workflow in order to generate the code required for integration in the Cooperate Modeling Environment. You can use the template given below. Do not forget to replace every placeholder in angle brackets.
 ```
 module <module qualifier, just keep it>
 
