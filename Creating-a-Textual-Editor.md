@@ -243,6 +243,8 @@ The resulting order of processor execution will be
 
 ![Resulting state calculator hierarchy](https://cooperate-project.github.io/hosting/wiki/img/stateCalculators_graph.svg)
 
+The order of element processing can be adjusted as well. For instance, you can define that all classifiers are processed before the relations between these classifiers. This is useful if there are dependencies between elements. You can use the generated `DerivedStateElementComparator` in the `derivedstate` package of your Xtext project to achieve this. You simply have to define the given `compare` method. The elements will be processed in the order define by the comparator.
+
 In order to reuse the information of the UML model, we have to perform three steps:
 1. Mark the feature containing the information transient in the meta model
 2. Provide state calculators that allow deriving the value of the feature from the UML model
