@@ -1,7 +1,7 @@
 The goal of this page is to create a textual editor for a chosen diagram type that you can integrate in the Cooperate Modeling Environment. The required steps include
 1. Definition and implementation of a [grammar](#definition-of-a-grammar) and a [meta model](#definition-of-a-meta-model)
 2. [Implementation of state calculators](#implementation-of-state-calculators)
-3. Implementation of automated issue resolutions
+3. [Implementation of automated issue resolutions](#implementation-of-automated-issue-resolutions)
 4. Implementation of outline
 5. Implementation of comparator for CDO
 
@@ -338,3 +338,132 @@ protected void applyTyped(Generalization object) {
 By default, Xtext does not consider transient values when resolving feature values. This leads to errors after our meta model changes have been applied. To prevent this, we have to tell Xtext that it shall still consider our transient values.
 
 There is a generated class that implements the `ITransientStatusProvider` interface in the `services` package of you Xtext project. You have to add the feature to the list `NON_TRANSIENT_FEATURES`. Use the package class of your meta model to find the matching EStructuralFeature. For instance, to refer to the abstract attribute of a class, you can use `ClsPackage.Literals.CLASS__ABSTRACT`.
+
+# Implementation of automated issue resolutions
+Automated issue resolutions combine the Xtext capabilities of validating a model and applying quick fixes on the model. Validation is shown to the user by underlining erroneous parts of the text with colors indicating the severity of the issue. Quick fixes are offered from the ruler bar or a context menu and allow applying fixes automatically. Automated issue resolutions link the error detection and error correction. This allows a fully automated issue fixing.
+
+The major use case of automated issue resolutions is the creation and modification of elements in the UML model shared between graphical and textual diagram. For instance, after creating a new class in the textual UML diagram, the class has to be created in the UML model as well. The automated issue resolution detects that the reference to the UML model is not given yet and marks this as an error. At the same time, it knows how to solve it automatically and offers a fix to apply the solution. The error will be shown as information only because it can be fixed automatically. All these fixes are applied automatically when saving the diagram.
+
+The most common automated issue resolutions that you will have to implement are
+* Creation of UML elements
+* Setting of UML element features to the values provided in the textual editor
+
+You should avoid automatically setting textual features to the value provided by the UML model because this would discard user changes and violate our conventions regarding automated fixes.
+
+The realization of an automated issue resolution requires the following steps:
+1. Implementation of a factory
+2. Implementation of a resolution
+3. Registration of the factory
+
+## Implementation of a factory ##
+The factory class should extend the `AutomatedIssueResolutionFactoryBase` in the `issues` package of your Xtext project. The purpose of the factory is to provide the detection mechanism (`hasIssueInternal`), the error information (`getIssueDescriptionInternal`, `getIssueFeatureInternal`), the resolution name (`getResolutionNameInternal`), the actual resolution (`createInternal`), and means for detecting if the resolution is applicable (`isResolvable`). 
+
+Thereby, an issue can be detected but the resolution can be postponed. This is necessary if the resolution depends on other resolutions applied before. For instance, if a class shall be created in the UML model, the containing package has to be created before. Please note that the constructor of the factory must not require any parameter. The issue code required by the constructor of the super class has to be unique regarding all automated issue resolutions. The required `IResolvableChecker` usually just redirects the call to the `isResolvable` method.
+
+Please note that it is crucial to check every requirement of the resolution in the `isResolvable` method. The semantics of the methods are: If the issue is resolvable, the resolution is guaranteed to be successfull. If the resolution fails despite of beein considered resolvable, the whole automated issue resolution processing is likely to fail during the save operation of the editor.
+
+In order to implement the UML model element creation, it is a commonly used pattern to use a single issue resolution factory and a separate `IResolvableChecker`. This is beneficial because all methods can be implemented in the same way. For an example on how to implement this factory using dynamic description generation, please refer to the example below for use case diagrams.
+
+```
+class UsecaseUMLReferencingElementMissingElementFactory extends UsecaseAutomatedIssueResolutionFactoryBase<UMLReferencingElement<Element>> {
+	
+	private static val ISSUE_CODE = "referencedUMLElementMissing"
+	
+	new() {
+		super(ISSUE_CODE, new UsecaseUMLReferencingElementMissingElementChecker(), UMLReferencingElement as Class<?> as Class<UMLReferencingElement<Element>>)
+	}
+	
+	override protected hasIssueInternal(UMLReferencingElement<Element> element) {
+		return element.referencedElement === null;
+	}
+	
+	override protected createInternal(UMLReferencingElement<Element> element) {
+		new UsecaseUMLReferencingElementMissingElementResolution(element, resolvableChecker)
+	}
+	
+	override protected getResolutionNameInternal(UMLReferencingElement<Element> element) {
+		"Create UML element";
+	}
+	
+	override protected getIssueDescriptionInternal(UMLReferencingElement<Element> element) {
+		"The UML element does not exist yet.";
+	}
+	
+	override getIssueFeatureInternal(UMLReferencingElement<Element> eObject) {
+		new IssueLocator(eObject.relevantFeature, eObject)
+	}
+	
+	protected def dispatch relevantFeature(NamedElement element) {
+		TextualCommonsPackage.Literals.NAMED_ELEMENT__NAME
+	}
+	
+	protected def dispatch relevantFeature(de.cooperateproject.modeling.textual.common.metamodel.textualCommons.Element element) {
+		TextualCommonsPackage.Literals.UML_REFERENCING_ELEMENT__REFERENCED_ELEMENT
+	}
+	
+}
+```
+
+The resolvable checker should extend the `DependingElementMissingElementResolvableCheckerBase` base class. Using this class is beneficial because it can handle dependencies between elements. For instance, if you want to create a class, you can define a dependency to the parent element. Using this mechanism, the error in the textual editor will be displayed as information instead of an error. The resolution can, however, only be applied if the dependency has a referenced alement and the `localResolutionPossible` method returns true. This is shown in the example below:
+
+```
+class ClsUMLReferencingElementMissingElementResolvableChecker extends DependingElementMissingElementResolvableCheckerBase {
+   
+	protected def dispatch localResolutionPossible(Classifier<?> element) {
+		true
+	}
+	
+	protected def dispatch getDependencies(Classifier<?> object) {
+		#[object.owningPackage]
+	}
+
+}
+```
+
+## Implementation of the resolution ##
+The issue resolution usually extends the `AutomatedIssueResolutionBase` base class. You just have to forward the parameters given in the constructor to the super class constructor and implement the `resolve` method. It is important to note that as soon as the `resolve` method is called, the issue has to be fixed. You must not implement any conditionals and further checks that prohibit the issue resolution from beeing applied. These checks have to be placed in the `isResolvable` method of the factory, which is checked before executing the issue resolution.
+
+For the creation of UML elements, the commonly applied pattern is using a single resolution class with dispatch methods for every case. After creating the element in the UML model, you have to set the reference in the textual model accordingly. An example is shown below:
+
+```
+class ClsUMLReferencingElementMissingElementResolution extends AutomatedIssueResolutionBase<UMLReferencingElement<Element>> {
+
+	new(UMLReferencingElement<Element> element, IResolvableChecker<UMLReferencingElement<Element>> resolvableChecker) {
+		super(element, resolvableChecker)
+	}
+
+	override resolve() {
+		getProblematicElement.fixMissingUMLElement
+	}
+
+	private def dispatch fixMissingUMLElement(Package element) {
+		val umlParent = element.owningPackage.referencedElement
+		val umlPackage = umlParent.createPackagedElement(element.name,
+			UMLPackage.Literals.PACKAGE) as org.eclipse.uml2.uml.Package
+		element.referencedElement = umlPackage
+	}
+
+	private def dispatch fixMissingUMLElement(Class element) {
+		val result = fixMissingUMLElement(element, UMLPackage.Literals.CLASS)
+		if (result instanceof org.eclipse.uml2.uml.Class) {
+			result.isAbstract = element.abstract
+		}
+	}
+
+	private def fixMissingUMLElement(Classifier element, EClass umlType) {
+		val umlParent = element.owningPackage.referencedElement
+		val umlClassifier = umlParent.createPackagedElement(element.name, umlType) as org.eclipse.uml2.uml.Classifier
+		if (element.isSetVisibility) {
+		  umlClassifier.visibility = element.visibility  
+		}
+		if (element.alias !== null) {
+			umlClassifier.createNameExpression(element.alias, null)
+		}
+		element.referencedElement = umlClassifier
+		return umlClassifier
+	}
+}
+```
+
+## Registration of the factory ##
+In order to make the automated issue resolution available, you have to register the factory class via the Eclipse extension point mechanism. First, you have to open the extension point configuration via the manifest editor or the editor of the plugin.xml file. Afterwards, you just have to create a new extension for the extension point `de.cooperateproject.modeling.textual.xtext.runtime.automatedissueresolutionfactories` and set the class to the created factory class. 
