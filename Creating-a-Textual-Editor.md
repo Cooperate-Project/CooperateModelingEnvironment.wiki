@@ -255,6 +255,7 @@ The meta model modification is straight forward.
 * Open the meta model using the ecore editor
 * Find the attribute you want to be derived from the UML model
 * In the properties view, set the value of `Transient` to `true`
+* In the properties view, set the value of `Unsettable` to `true`
 * Regenerate the model code after your change
 
 ### Creating State Calculators ###
@@ -283,24 +284,50 @@ public class ImplementationCalculator extends AtomicDerivedStateProcessorBase<Im
 ```
 You have to set the type parameter of the base class `AtomicDerivedStateProcessorBase` to the concrete type you want to process. You have to pass the class of this type to the super constructor to allow automated type checking. The constructor of your state calculator must not contain any parameters. Afterwards, you implement the method `applyTyped`. You can specify replacements (as shown in the case above) and requirements by overriding the base class methods. You always pass the class object of the required/replaced type instead of the class of the processor. To specify the type of calculator, you have to place the annotation `@Applicability` before the class declaration. We will learn about the different types later.
 
+Please note that you can use the Guice injection mechanism of Xtext in the calculators. You can use attribute or method injection but no constructor injection. This can be useful to gain access to the global scope or name calculators.
+
 After implementing the calculator, you have to register it via the Eclipse extension point mechanism. Simply add a new extension to the extension point `de.cooperateproject.modeling.textual.xtext.runtime.derivedstate.processor` via the Manifest or Plugin editor of the containing plugin. Select the newly created calculator as the class of the extension.
 
 In the following sections, you will learn about the concrete state calculator types.
 
 #### State Initializers ####
-State Initializers are called after opening the diagram. They initialize the values of the features based on the values of the UML model. You can assume that the reference to the UML model element is set in this state because the diagram has been restored from the persisted version that requires these references to be set.
+State Initializers are called after opening the diagram. They initialize the values of the features based on the values of the UML model. You annotate them with the `INITIALIZATION` applicability. You can assume that the reference to the UML model element is set in this state because the diagram has been restored from the persisted version that requires these references to be set.
 
+Please note that you must not initialize the features if it already contains a value. Therefore, you have to ensure that the value of the feature is not set by using `eIsSet()` or equivalent checks.
 
+#### State Removers ####
+State Removers are called before persisting and merging the diagram. They remove values of features that can be recalculated based on the UML model. You annotate them with the `CLEANING` applicability.
 
-There are three types of state calculators:
+Please not that you must not remove the value of a feature if it does not match the value in the UML model. You have to ensure this by comparing the values via `equals` operations. If the values match, you have to remove the value by calling `eUnset`.
 
+To handle removals of elements correctly in the textual editor, you have to handle `null` values in a special way. If the value of a feature is null and the method `undergoesAutomatedIssueResolution()` of the state calculator base class returns true, you have to set the feature again to null. This removes the unset flag from the feature and expresses that the value should be considered removed.
 
+An example of the application of these rules is shown below for properties of a class diagram.
 
-**State Calculators** are called after every edit operation in the editor. They recalculate values of the features and adjust them if required by the changes.
+```
+if (feature.flatMap(f -> referencedElement.map(e -> e.eGet(f, true)))
+		.map(umlValue -> umlValue == object.getType()).orElse(false)) {
+	object.unsetType();
+} else if (object.getType() == null && undergoesAutomatedIssueResolution(object)) {
+	object.setType(null);
+}
+```
 
-**State Removers** are called before persisting and merging the diagram and remove values of features that can be recalculated based on the UML model.
+#### State Calculators ####
+State Calculators are called after every edit operation in the editor. They recalculate values of the features and adjust them if required by the changes.
 
+In almost all cases, you want to specify a (transitive) dependency to `UMLReferencingElement` for state calculators because it calculates the reference to the corresponding UML element. Without this reference, you cannot reuse the information from the UML model element. You, however, have to replace `UMLReferencingElement` if your element cannot be uniquely identified by name. For instance, generalizations between classes usually do not have a name. Therefore, you have to implement your own reference calculation logic in that case.
 
-
-In almost all cases, you want to specify a dependency to `UMLReferencingElement` for state calculators because it calculates the reference to the corresponding UML element. Without this reference, you cannot reuse the information from the UML model element. You, however, have to replace `UMLReferencingElement` if your element cannot be uniquely identified by name. For instance, generalizations between classes usually do not have a name. Therefore, you have to implement your own reference calculation logic in that case.
-
+The example below illustrates how the referenced element can be calculated without the UMLReferencingElement calculator, which is replaced by the Generalization calculator shown below.
+```
+@Override
+protected void applyTyped(Generalization object) {
+	if (object.getLeft() != null && object.getLeft().getReferencedElement() != null && object.getRight() != null
+			&& object.getRight().getReferencedElement() != null) {
+		org.eclipse.uml2.uml.Generalization umlGeneralization = object.getLeft().getReferencedElement()
+				.getGeneralization(object.getRight().getReferencedElement());
+		object.setReferencedElement(umlGeneralization);
+		return;
+	}
+}
+```
