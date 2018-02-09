@@ -331,3 +331,8 @@ protected void applyTyped(Generalization object) {
 	}
 }
 ```
+
+### Transient Value Service ###
+By default, Xtext does not consider transient values when resolving feature values. This leads to errors after our meta model changes have been applied. To prevent this, we have to tell Xtext that it shall still consider our transient values.
+
+There is a generated class that implements the `ITransientStatusProvider` interface in the `services` package of you Xtext project. You have to add the feature to the list `NON_TRANSIENT_FEATURES`. Use the package class of your meta model to find the matching EStructuralFeature. For instance, to refer to the abstract attribute of a class, you can use `ClsPackage.Literals.CLASS__ABSTRACT`.
