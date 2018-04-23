@@ -1,6 +1,7 @@
 Modeling Environment
 * [Installation](Installation-of-Modeling-Environment)
   * [Switching between Repositories](Switching-between-Release-and-Snapshot-Repositories)
+* [Pitfalls](Pitfalls)
 * [Quick Start Guide](Quick-Start-Guide-of-Modeling-Environment)
 * [Concept](Envisioned-Modeling-Environment)
 * [Editors](Editors-in-Modeling-Environment)
