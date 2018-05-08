@@ -494,10 +494,16 @@ The stub implementation of the outline has already been generated and is located
 
 `createNode(parentNode, element)` defines how a node shall be created. This is often just a delegation to the `createEObjectNode` method surrounded by conditions.
 
-It is possible to create artificial nodes, which represent elements of a specific feature for instance. Usually, we create them via a call to the `createFeatureNode` method.
+It is possible to create artificial nodes, which represent elements of a specific feature for instance. Usually, we create them via a call to the `createFeatureNode` method. To add the number of elements to a label, you can use the `getStyledString` method and use the output as a label.
 
-To add the number of elements to a label, you can use the `getStyledString` method and use the output as a label.
+The labels and images of the elements shown in the outline, are given in the label provider. A stub of the label provider has already been generated in the ui plugin. You should change the super class of the label provider to `CooperateOutlineLabelProvider` in order to benefit from helper methods and default implementations.
 
+For every element, you have to define a `text` and `image` method that takes the correctly typed element. The base class performs a polymorphic dispatch. The implementation that matches the given element most closely is chosen during runtime. For generating images, we ask you to have a look at `UMLImage` for an example.
 
 
 ## Implementation of Formatter ##
+The formatter enforces a common style in the textual representation. When loading a textual diagram from the CDO repository, the formatter completely defines the style of the text. Therefore, it is mandatory to implement the formatter. A stub has already been created in the project containing the workflow.
+
+For every element that shall be formatted, you have to add a dispatch method `format(T element, extension IFormattableDocument document)`. Inside the method, you have to call `format` on all direct child elements that shall be formatted. For a description of the API, please consult the [Xtext documentation](https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#formatting).
+
+In order to avoid formatting region conflicts, we suggest to always either prepend or append spaces and newlines.
