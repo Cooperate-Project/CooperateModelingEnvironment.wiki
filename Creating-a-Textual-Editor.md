@@ -2,8 +2,9 @@ The goal of this page is to create a textual editor for a chosen diagram type th
 1. Definition and implementation of a [grammar](#definition-of-a-grammar) and a [meta model](#definition-of-a-meta-model)
 2. [Implementation of automated issue resolutions](#implementation-of-automated-issue-resolutions)
 3. [Implementation of state calculators](#implementation-of-state-calculators)
-4. Implementation of outline
-5. Implementation of comparator for CDO
+4. [Implementation of outline](#implementation-of-outline)
+5. [Implementation of formatter](#implementation-of-formatter)
+6. Implementation of comparator for CDO
 
 Please note that automated issue resolutions and state calculators are interwined. You often cannot implement them sequentially but have to do tasks from one step while doing the other.
 
@@ -484,3 +485,19 @@ There is a generated class that implements the `ITransientStatusProvider` interf
 Xtext links text to model elements via names. Name providers generate names from elements. If you use the workflow template described above, the CommonQualifiedNameProvider will be used as default name provider. It derives the name by concatenating the names of all parents with the element's name.
 
 The default implementation of UMLReferencingElementCalculator derives the reference to the UML element by comparing the name of the element in the textual model with the name of the UML element. This works as long as elements have mandatory names and the parent hierarchy between UML and the textual model is equal. Otherwise, the names will not match and the reference will be set to null. You can solve this by either implementing your own calculator and overriding the UMLReferencingElementCalculator or by implementing a custom version of the name provider.
+
+
+## Implementation of Outline ##
+The stub implementation of the outline has already been generated and is located in the ui plugin. It is beneficial to change the supertype of this call to `CooperateOutlineTreeProvider` to benefit from default and helper methods. There are two types of methods. Both of these methods are [dispatch methods](https://www.eclipse.org/xtend/documentation/202_xtend_classes_members.html#polymorphic-dispatch).
+
+`createChildren(parentNode, element)` defines how children of `element` are generated. The body of the method has to contain calls to the createEObjectNode method for the children to be created. If the element is commentable, there has to be a call `_createChildren(parentNode, element as Commentable<?>)`.
+
+`createNode(parentNode, element)` defines how a node shall be created. This is often just a delegation to the `createEObjectNode` method surrounded by conditions.
+
+It is possible to create artificial nodes, which represent elements of a specific feature for instance. Usually, we create them via a call to the `createFeatureNode` method.
+
+To add the number of elements to a label, you can use the `getStyledString` method and use the output as a label.
+
+
+
+## Implementation of Formatter ##
