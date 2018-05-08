@@ -24,4 +24,4 @@ In order to install the Modeling Environment, please adhere to the following ste
 * Wait for the installation to finish and accept the security warning about unsigned content
 * Restart Eclipse in order to apply the change
 
-You installed all required extensions. Please see the [Quickstart Guide](Quick Start Guide of Modeling Environment) for more information on how to start using the modeling environment.
+You installed all required extensions. Please see the [Quick Start Guide](Quick-Start-Guide-of-Modeling-Environment) for more information on how to start using the modeling environment.
