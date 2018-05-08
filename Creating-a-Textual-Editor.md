@@ -481,11 +481,12 @@ By default, Xtext does not consider transient values when resolving feature valu
 There is a generated class that implements the `ITransientStatusProvider` interface in the `services` package of you Xtext project. You have to add the feature to the list `NON_TRANSIENT_FEATURES`. Use the package class of your meta model to find the matching EStructuralFeature. For instance, to refer to the abstract attribute of a class, you can use `ClsPackage.Literals.CLASS__ABSTRACT`.
 
 
-### Name Providers ###
-Xtext links text to model elements via names. Name providers generate names from elements. If you use the workflow template described above, the CommonQualifiedNameProvider will be used as default name provider. It derives the name by concatenating the names of all parents with the element's name.
+### Scoping ###
+Xtext links text to model elements via names in so-called scopes. Scopes contain a set of named elements. Name providers generate names from elements. If you use the workflow template described above, the CommonQualifiedNameProvider will be used as default name provider. It derives the name by concatenating the names of all parents with the element's name.
 
 The default implementation of UMLReferencingElementCalculator derives the reference to the UML element by comparing the name of the element in the textual model with the name of the UML element. This works as long as elements have mandatory names and the parent hierarchy between UML and the textual model is equal. Otherwise, the names will not match and the reference will be set to null. You can solve this by either implementing your own calculator and overriding the UMLReferencingElementCalculator or by implementing a custom version of the name provider.
 
+The scope providers allow to limit or widen the available elements at a certain location. Scopes have a pretty obvious effect on the code completion. All elements shown there are part of the scope for the potential element. If you do not want to display certain elements, you can just filter these elements in the scope. Scopes are calculated for a given context and a given reference. To adjust a scope, you have to override the `getScope` method in the scope provider located in the same project as the workflow definition. It is beneficial to implement dispatch methods for different contextes.
 
 ## Implementation of Outline ##
 The stub implementation of the outline has already been generated and is located in the ui plugin. It is beneficial to change the supertype of this call to `CooperateOutlineTreeProvider` to benefit from default and helper methods. There are two types of methods. Both of these methods are [dispatch methods](https://www.eclipse.org/xtend/documentation/202_xtend_classes_members.html#polymorphic-dispatch).
