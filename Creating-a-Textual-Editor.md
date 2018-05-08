@@ -478,3 +478,9 @@ protected void applyTyped(Generalization object) {
 By default, Xtext does not consider transient values when resolving feature values. This leads to errors after our meta model changes have been applied. To prevent this, we have to tell Xtext that it shall still consider our transient values.
 
 There is a generated class that implements the `ITransientStatusProvider` interface in the `services` package of you Xtext project. You have to add the feature to the list `NON_TRANSIENT_FEATURES`. Use the package class of your meta model to find the matching EStructuralFeature. For instance, to refer to the abstract attribute of a class, you can use `ClsPackage.Literals.CLASS__ABSTRACT`.
+
+
+### Name Providers ###
+Xtext links text to model elements via names. Name providers generate names from elements. If you use the workflow template described above, the CommonQualifiedNameProvider will be used as default name provider. It derives the name by concatenating the names of all parents with the element's name.
+
+The default implementation of UMLReferencingElementCalculator derives the reference to the UML element by comparing the name of the element in the textual model with the name of the UML element. This works as long as elements have mandatory names and the parent hierarchy between UML and the textual model is equal. Otherwise, the names will not match and the reference will be set to null. You can solve this by either implementing your own calculator and overriding the UMLReferencingElementCalculator or by implementing a custom version of the name provider.
