@@ -5,6 +5,8 @@ The goal of this page is to create a textual editor for a chosen diagram type th
 4. Implementation of outline
 5. Implementation of comparator for CDO
 
+Please note that automated issue resolutions and state calculators are interwined. You often cannot implement them sequentially but have to do tasks from one step while doing the other.
+
 ## Foundations
 * [Xtext](https://www.eclipse.org/Xtext/documentation/index.html)
   * Textual editor framework
