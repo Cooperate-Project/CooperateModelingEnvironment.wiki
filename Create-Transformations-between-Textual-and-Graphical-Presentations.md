@@ -1,0 +1,37 @@
+The goal of this page is creating transformations between textual and graphical representations of a UML diagram. This requires the following steps:
+1. Create projects
+2. Create transformations
+3. Create trace transformations
+
+## Foundations
+* QVT-O
+   * Model to model transformation language
+   * Important topics: General information about QVT-O language including incremental execution, language specifications only on demand
+   * General introduction [[1]](http://help.eclipse.org/mars/topic/org.eclipse.m2m.qvt.oml.doc/references/M2M-QVTO.pdf) [[2]](http://primo.bibliothek.kit.edu/primo_library/libweb/action/display.do?doc=KITSRC318556863)
+   * Language specifications [QVT 1.3](http://www.omg.org/spec/QVT/1.3/) [OCL](https://wiki.eclipse.org/Acceleo/OCL_Operations_Reference)
+   * Incremental execution [informal description](https://www.eclipse.org/forums/index.php?t=getfile&id=26223)
+* [EMF](http://www.vogella.com/tutorials/EclipseEMF/article.html)
+  * Modeling framework for Eclipse
+  * Important topics: Creating a meta model, generating code
+* [UML 2.5](http://www.omg.org/spec/UML/2.5/PDF)
+  * Official UML standard
+  * Important topics depend on the chosen diagram type, you should read this on demand
+
+## Create projects
+We need one project hosting the transformations as well as helper code, and another one hosting the test cases.
+
+* Create a project called `de.cooperateproject.modeling.transformation.XYZ` and replace XYZ by the name you used in your textual editor plugin name.
+  * Add dependencies to
+    * `org.eclipse.m2m.qvt.oml`
+    * `de.cooperateproject.modeling.transformation.common`
+    * your meta model plugin
+    * `de.cooperateproject.modeling.transformation.registry`
+  * Create a folder `transforms` in the project
+  * Create an activator that exposes the plugin id of the project (see the [ClsActivator](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/src/de/cooperateproject/modeling/transformation/cls/ClsActivator.java) as an example)
+  * Add an extension for the extension point `de.cooperateproject.modeling.transformation.registry.transformationfactories` with the following characteristics
+  * `transformationfolder` with `foldername` `transforms`
+  * `defaulttransformation` with
+    * `diagramName` with TODO
+    * `graphicalFileExtension` with `notation`
+
+TODO: complete description
