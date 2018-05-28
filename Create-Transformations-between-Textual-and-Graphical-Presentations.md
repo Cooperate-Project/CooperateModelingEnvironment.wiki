@@ -28,10 +28,27 @@ We need one project hosting the transformations as well as helper code, and anot
     * `de.cooperateproject.modeling.transformation.registry`
   * Create a folder `transforms` in the project
   * Create an activator that exposes the plugin id of the project (see the [ClsActivator](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/src/de/cooperateproject/modeling/transformation/cls/ClsActivator.java) as an example)
+  * Add an extension for the extension point 'de.cooperateproject.modeling.common.types' with the following characteristics
+    * 'name' with an intuitive name for the diagram type (for the class diagram this is `Class`)
+    * 'papyrusDiagramKind' with the `diagramKindId` from the `PapyrusDiagramStyle` element in the notation model (for the [class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/862bb695c942d040aff09079076bdbaeab9864ce/tests/de.cooperateproject.modeling.transformation.cls.tests/models/ClassDiagramSingleClass.notation) this is `org.eclipse.papyrus.uml.diagram.class`)
+    * 'papyrusDiagramType' with the `type` attribute of the `Diagram` element in the notation model (for the [class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/862bb695c942d040aff09079076bdbaeab9864ce/tests/de.cooperateproject.modeling.transformation.cls.tests/models/ClassDiagramSingleClass.notation) this is `PapyrusUMLClassDiagram`)
+    * 'textualFileExtension' with the file extension of your textual diagram files (for the class diagram this is `cls`)
   * Add an extension for the extension point `de.cooperateproject.modeling.transformation.registry.transformationfactories` with the following characteristics
   * `transformationfolder` with `foldername` `transforms`
   * `defaulttransformation` with
-    * `diagramName` with TODO
+    * `diagramName` with the diagram name you have chosen above
     * `graphicalFileExtension` with `notation`
+  * postprocessor
+    * `direction` with `textual to graphical`
+    * `class` with a newly created class `T2GPostProcessor` that looks like [the post processor for class diagrams](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/ef841b7374fee207dcee8045f261c4ba5f2bd484/bundles/de.cooperateproject.modeling.transformation.cls/src/de/cooperateproject/modeling/transformation/cls/postprocessors/T2GPostProcessor.java)
 
+* Create a fragment bundle project called `de.cooperateproject.modeling.transformation.XYZ.tests` and replace XYZ by the name you used in your textual editor plugin name.
+  * Set the host plugin to your transformation plugin
+  * Add dependencies to
+    * `de.cooperateproject.modeling.transformation.tests.common`
+    * `org.junit`
+    * `org.eclipse.emf.compare`
+    * `com.google.guava`
+  * Create an abstract class `XYZDirectionalTransformationTestBase` according to the example given for [the class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/tests/de.cooperateproject.modeling.transformation.cls.tests/src/de/cooperateproject/modeling/transformation/cls/tests/ClsDirectionalTransformationTestBase.java)
+  * Create an abstract class `XYZDirectionalTraceTransformationTestBase` according to the example given for [the class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/tests/de.cooperateproject.modeling.transformation.cls.tests/src/de/cooperateproject/modeling/transformation/cls/tests/ClsDirectionalTraceTransformationTestBase.java)
 TODO: complete description
