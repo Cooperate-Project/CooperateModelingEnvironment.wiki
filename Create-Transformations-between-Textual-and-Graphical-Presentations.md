@@ -156,7 +156,7 @@ The transformation starts with the following header:
 ```
 import TransformationUtils_Class;
 
-transformation PapyrusClass2Text(in graphical : NOTATION, inout textual : TXT, in umlmodel : UML, in umlprimitives : UML);
+transformation Grahpical_to_Textual_for_XYZ(in graphical : NOTATION, inout textual : TXT, in umlmodel : UML, in umlprimitives : UML);
 
 modeltype NOTATION uses notation('http://www.eclipse.org/gmf/runtime/1.0.2/notation');
 modeltype UML uses uml('http://www.eclipse.org/uml2/5.0.0/UML');
@@ -208,3 +208,70 @@ The test framework will take care of all necessary steps for testing the transfo
 If the first test fails, you have some errors in your mapping between the diagram types. Another option is that you have an issue in your model files such as the order of elements does not match. If the latter holds true, just reorder the elements in the model files util they match. This will not be an issue later because the incremental execution mode will ensure that matching elements will be updated.
 
 If the second test fails, your transformation is not executable in an incremental way. This can happen if you use language constructs that are not supported in incremental execution mode as stated above. The second test can fail or succeed independently of the first test.
+
+## Create Trace Transformations
+We require trace transformations to allow incremental execution of our two previosly created unidirectional transformations. A transformation trace contains information about executed mappings including their inputs and output. If we feed a trace into a transformation, the transformation can be executed in an incremental mode. This means that for every mapping that has a matching (name and inputs match) trace record, the output element is set to the output element stored in the trace record. Thereby, elements are not recreated but updated by the mapping. A trace record is only valid for the transformation that run during its creation. This means that a trace record for the text to graphic transformation cannot be used for the graphic to text transformation.
+
+To overcome this issue, we create trace transformations. In a simple case, this transformation switches the context element (the element for which the mapping operation has been executed) and the result element (that has been created by the mapping operation) and adjusts the name. For instance, if a mapping operation `Package2Shape` has been executed for a package `p` in a textual diagram to a shape `s` in a graphical diagram, a text to graphic transformation would yield a trace record for the mapping operation Shape2Package with shape `s` as input and package `p` as output. There are more complex cases where one trace record in one direction (e.g. text to graphic) yiels many trace records in the other direction (e.g. graphic to text). Names do not have to apply to this scheme and might be different.
+
+It is highly recommended to test your trace transformations as early as possible. In a later section, we describe the testing approach in detail. We, however, first describe how trace transformations are written in general.
+
+### Creating a Directional Trace Transformations
+Trace transformations are unidirectional as well. Therefore, a single trace transformation might transform a trace of a graphic to text (G2T) transformations to a trace of a text to graphic (T2G) transformation but not vice versa. You have to create two trace transformations:
+* Textual_to_Graphical_for_XYZ_Trace.qvto
+  * executed after Textual_to_Graphical_for_XYZ.qvto
+  * input: trace of T2G transformation execution
+  * output: trace of a G2T transformation execution
+* Graphical_to_Textual_for_XYZ_Trace.qvto
+  * executed after Graphical_to_Textual_for_XYZ.qvto
+  * input: trace of G2T transformation execution
+  * output: trace of a T2G transformation execution
+
+An example of the header for a T2G trace transformation is shown below:
+```
+import TraceUtils_Class;
+
+transformation Textual_to_Graphical_for_Class_Trace(in textualTrace : TRACE, out graphicalTrace : TRACE, in graphicalModel : GRAPHICAL, in g2tTransformation : QVTO);
+
+modeltype QVTO uses qvtoperational('http://www.eclipse.org/QVT/1.0.0/Operational');
+modeltype TRACE uses trace('http:///www.eclipse.org/m2m/qvt/operational/trace.ecore');
+modeltype ECORE uses ecore('http://www.eclipse.org/emf/2002/Ecore');
+modeltype TEXTUAL uses cls('http://www.cooperateproject.de/modeling/textual/xyz/XYZ');
+modeltype GRAPHICAL uses notation('http://www.eclipse.org/gmf/runtime/1.0.2/notation');
+modeltype UML uses uml('http://www.eclipse.org/uml2/5.0.0/UML');
+modeltype TXTCMN uses textualCommons('http://www.cooperateproject.de/modeling/textual/commons');
+
+main() {
+    var traces := textualTrace.rootObjects()[trace::Trace];
+    assert fatal (traces->size() = 1);
+    traces->initializeProperties();
+    traces->map trace();
+}
+
+helper trace::Trace::initializeProperties() {
+    TARGET_TRANSFORMATION_NAME := "PapyrusClass2Text";
+    TARGET_TRANSFORMATION := g2tTransformation.rootObjects()[qvtoperational::expressions::OperationalTransformation]->any(true);
+}
+```
+
+It is crucial to fill in the properties correctly to make use of the library features we provide. Without the library features, your trace transformations will become pretty verbose. The target transformation name is of the form Grahpical_to_Textual_for_XYZ for a T2G trace transformation. For a G2T trace transformation it is Textual_to_Graphical_for_XYZ.
+
+If you use this header for a G2T trace transformation, you have to switch positions of the input parameters and switch the input model from the graphical to the textual model.
+
+AFter adding the header, we usually use the following base mappings. Please note that we do not execute the trace transformation incrementally. Therefore, the restrictions regarding mutable objects are not in charge anymore.
+
+```
+mapping trace::Trace::trace() : trace::Trace
+{
+    traceRecords += self.traceRecords->map traceRecord()->flatten();
+}
+
+mapping trace::TraceRecord::traceRecord() : List(trace::TraceRecord)
+{
+    result += self.map traceRecordElement();
+    result += self.map traceRecordElement2();
+    ...
+}
+```
+
+You perform the actual trace record mappings in the `traceRecordElement` mappings.
