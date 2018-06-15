@@ -84,6 +84,8 @@ library TraceUtils_XYZ;
 ### General Approach for Creating Transformations
 We cannot cover all ways of mapping diagrams because these mappings are often very specific for the covered diagram type. Instead, we give some general hints on creating mappings and finding necessary information.
 
+You have to **reverse engineer** the created graphical diagram model in order to define the transformation. Create a graphical diagram using the Papyrus editor and have a look at the produced output. You should do this step-wise for single elements. Please note that element types in the graphical diagram may change if they are nested. Therefore, you usually have to treat nested elements different than non nested elements.
+
 We suggest working **element-wise** and test your transformation afterwards. This means that you start with mapping the root element, write the transformation for it, create a test case, and verify your transformation. Afterwards, you should choose a model element that is directly contained by an element that you already mapped. Even if we describe creating transformations and testing transformations separately, you should mix these two taks.
 
 You must **not use transient features** in your transformation. You created transient features during the definition of the textual diagram and created state calculators to provide values for them during runtime. Our framework does, however, not guarantee that the state calculators have been executed before the transformation is executed. Therefore, you cannot rely on the values of these features. On the other side, you do not have to assign values to transient features because they will not be persisted anyway.
@@ -93,6 +95,8 @@ You must **not use transient features** in your transformation. You created tran
 Use **library features** whenever possible. You already include these libraries if you use the templates we provide in this tutorial. The contents of these libraries can be found by following the references in the editor or using [git](https://github.com/Cooperate-Project/CooperateModelingEnvironment/tree/master/bundles/de.cooperateproject.modeling.transformation.common/transforms). We provide common queries and mappings as well as string constants.
 
 Create **trace transformations late** or at least after you are pretty sure that your regular transformations do not change too much anymore. Otherwise, you have to adjust the trace transformations with every change in the regular transformation, most probably.
+
+Every element in the graphical diagram has a **type id** that clearly identifies the type of shape or edge. An overview on available type ids can be found in the [Eclipse Wiki](https://wiki.eclipse.org/File:Mars_to_Neon_VisualID_Mappings.zip). The ids are, however, visible in the XMI representation of the  graphical diagram as well. You can use the IDs to avoid instance of tests via OCL. We usually store the IDs as constants in the library file.
 
 ### Create Text to Graphic Transformation
 The transformation maps the textual diagram to its graphical counterpart. You have to create a transformation named `Textual_to_Graphical_for_XYZ.qvto` in the `transforms` folder. `XYZ` has to match the diagram name you defined in the extension point in the previous section.
@@ -117,3 +121,67 @@ main() {
 }
 ```
 
+The mapping of the root node usually follows the following scheme, where you set default attributes in the graphical diagram and map edges and children (which are shapes). Have a look at the graphical diagram in a text editor for finding correct values. You can have a look at [a GIT commit](https://git.eclipse.org/c/papyrus/org.eclipse.papyrus.git/commit/?id=ef724fa2540bc9c461fc57fb588f0af9939eb0d6) for finding the diagram type (class diagram: PapyrusUMLClassDiagram). Diagram kind IDs can be found in [a mailing list message](https://dev.eclipse.org/mhonarc/lists/mdt-papyrus.dev/msg03998.html) (class diagram: org.eclipse.papyrus.uml.diagram.class).
+```
+mapping xyz::XYZDiagram::diagramToDiagram() : notation::Diagram {
+    type := "...";
+    name := self.title;
+    measurementUnit := notation::MeasurementUnit::Pixel;
+    
+    var umlRootElement := self.rootPackage.referencedElement.oclAsType(uml::Package);
+    element := umlRootElement.toEObject();
+    
+    children += ...
+    edges += ...
+    
+    styles := self.map stringValueStyle();
+    styles += self.map diagramStyle();
+    styles += self.map papyrusViewStyle(umlRootElement);
+}
+
+mapping xyz::XYZDiagram::papyrusViewStyle(rootElement : uml::Package) : style::PapyrusDiagramStyle
+{
+    owner := rootElement.toEObject();
+    diagramKindId := "...";
+}
+```
+
+The remaining mappings highly depend on the diagram type. You can have a look at existing transformations such as the one for [class diagrams](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/transforms/Textual_to_Graphical_for_Class.qvto) to get an idea of how a transformation should look like.
+
+### Create Graphic To Text Transformation
+The transformation maps the graphical diagram to its textual counterpart. You have to create a transformation named `Graphical_to_Textual_for_XYZ.qvto` in the `transforms` folder. `XYZ` has to match the diagram name you defined in the extension point in the previous section.
+
+The transformation starts with the following header:
+
+```
+import TransformationUtils_Class;
+
+transformation PapyrusClass2Text(in graphical : NOTATION, inout textual : TXT, in umlmodel : UML, in umlprimitives : UML);
+
+modeltype NOTATION uses notation('http://www.eclipse.org/gmf/runtime/1.0.2/notation');
+modeltype UML uses uml('http://www.eclipse.org/uml2/5.0.0/UML');
+modeltype TXT uses xyz('http://www.cooperateproject.de/modeling/textual/xyz/XYZ');
+modeltype ECORE uses ecore('http://www.eclipse.org/emf/2002/Ecore');
+modeltype TXTCMN uses textualCommons('http://www.cooperateproject.de/modeling/textual/commons');
+
+main() {
+	var diagrams := graphical.rootObjects()[notation::Diagram]->select(type="...");
+	assert fatal (diagrams->size() = 1);
+	diagrams->map diagramToDiagram();
+}
+```
+
+The mapping of the root node usually follows the following scheme.
+```
+mapping notation::Diagram::diagramToDiagram() : xyz::XYZDiagram {
+	title := self.name;
+	rootPackage := self.map diagramToRootPackage();
+}
+
+mapping notation::Diagram::diagramToRootPackage() : xyz::Package {
+	referencedElement := self.element.oclAsType(uml::Package);
+	...
+}
+```
+
+The remaining mappings highly depend on the diagram type. You can have a look at existing transformations such as the one for [class diagrams](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/transforms/Graphical_to_Textual_for_Class.qvto) to get an idea of how a transformation should look like.
