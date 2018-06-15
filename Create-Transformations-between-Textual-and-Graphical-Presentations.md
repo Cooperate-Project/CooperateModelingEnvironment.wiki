@@ -60,6 +60,8 @@ We need one project hosting the transformations as well as helper code, and anot
 ## Create transformations
 Our objective is to create a set of transformations that transform textual and graphical diagrams in a bidirectional and incremental way. Bidirectional means that the transformation can be executed in both directions. Incremental means that only a small set of changes is applied to an existing model that describes the required changes. The opposite would be a transformation that completely regenerates the target diagram. This, however, would remove all information that is not part of the transformation description, e.g. because there is no matching element that represents this information in the other diagram. We achieve this by coupling two unidirectional transformations and by transforming the trace record of the executed transformation into the trace record of the opposite transformation. For a detailed explanation of the approach, please refer to [our publication](http://ceur-ws.org/Vol-1827/paper5.pdf).
 
+![Overview of coupled unidirectional transformations and trace transformations.](https://cooperate-project.github.io/hosting/wiki/img/bxTransformation_overview.svg)
+
 In preparation for creating the transformations, please create the following two library files in the `transforms` folder
 * `TransformationUtils_XYZ.qvto`
   * We will place string constants in this library later. For an example, please refer to the example for [the class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/transforms/TransformationUtils_Class.qvto).
@@ -77,5 +79,39 @@ import TraceUtils;
 import TransformationUtils_XYZ;
 
 library TraceUtils_XYZ;
+```
+
+### General Approach for Creating Transformations
+We cannot cover all ways of mapping diagrams because these mappings are often very specific for the covered diagram type. Instead, we give some general hints on creating mappings and finding necessary information.
+
+We suggest working **element-wise** and test your transformation afterwards. This means that you start with mapping the root element, write the transformation for it, create a test case, and verify your transformation. Afterwards, you should choose a model element that is directly contained by an element that you already mapped.
+
+You must **not use transient features** in your transformation. You created transient features during the definition of the textual diagram and created state calculators to provide values for them during runtime. Our framework does, however, not guarantee that the state calculators have been executed before the transformation is executed. Therefore, you cannot rely on the values of these features. On the other side, you do not have to assign values to transient features because they will not be persisted anyway.
+
+**Avoid incremental executing breaking statements** to ensure proper operation during runtime. Breaking operations are conditional blocks that are no inline conditionals, and element creation with the `object` operation. Incrementally breaks as well if you use unordered data structures (e.g. sets) in your statements. You can almost always avoid this by using an order preserving version. If your model yields a set as value of a feature, please consider setting the `ordered` attribute of the feature in the meta model to `true`. Additionally, do not define mappings with the same name because the incremental execution mode cannot distinguish them. Use the reset assignment operator `:=` instead of the addition operator `+=` if possible to avoid duplicated entries. For a complete list, please refer to [our publication](http://ceur-ws.org/Vol-1827/paper5.pdf) in Section 3.1.
+
+Use **library features** whenever possible. You already include these libraries if you use the templates we provide in this tutorial. The contents of these libraries can be found by following the references in the editor or using [git](https://github.com/Cooperate-Project/CooperateModelingEnvironment/tree/master/bundles/de.cooperateproject.modeling.transformation.common/transforms). We provide common queries and mappings as well as string constants.
+
+### Create Text to Graphic Transformation
+The transformation maps the textual diagram to its graphical counterpart. You have to create a transformation named `Textual_to_Graphical_for_XYZ.qvto` in the `transforms` folder. `XYZ` has to match the diagram name you defined in the extension point in the previous section.
+
+The transformation starts with the following header:
+```
+import TransformationUtils_XYZ;
+
+transformation Textual_to_Graphical_for_XYZ(in textual : TXT, inout graphical : NOTATION, in umlmodel : UML, in umlprimitives : UML);
+
+modeltype NOTATION uses notation('http://www.eclipse.org/gmf/runtime/1.0.2/notation');
+modeltype UML uses uml('http://www.eclipse.org/uml2/5.0.0/UML');
+modeltype TXT uses xyz('http://www.cooperateproject.de/modeling/textual/xyz/XYZ');
+modeltype ECORE uses ecore('http://www.eclipse.org/emf/2002/Ecore');
+modeltype STYLE uses style('http://www.eclipse.org/papyrus/infra/gmfdiag/style');
+modeltype TXTCMN uses textualCommons('http://www.cooperateproject.de/modeling/textual/commons');
+
+main() {
+    var diagrams := textual.rootObjects()[xyz::XYZDiagram];
+    assert fatal (diagrams->size() = 1) with log ("Expected one diagram but got other number.", diagrams->size());
+    diagrams->map diagramToDiagram();
+}
 ```
 
