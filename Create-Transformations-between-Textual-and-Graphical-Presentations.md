@@ -185,3 +185,26 @@ mapping notation::Diagram::diagramToRootPackage() : xyz::Package {
 ```
 
 The remaining mappings highly depend on the diagram type. You can have a look at existing transformations such as the one for [class diagrams](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/bundles/de.cooperateproject.modeling.transformation.cls/transforms/Graphical_to_Textual_for_Class.qvto) to get an idea of how a transformation should look like.
+
+### Create Transformation Tests
+In previous steps, you already created the test infrastructure. Now, you can simply add test cases for your transformations. We suggest to start with simple, minimal test cases and extend them as soon as you support more elements in your transformation. You should, however, keep the minimal test cases to ease identification of errors.
+
+In order to create a test case, you have to create the test models in the first place. The best approach is to create the graphical model using Papyrus and create the textual model by hand afterwards. You have to create the textual model as an XMI file and not using the concrete textual syntax because we want to test the transformations independently, i.e. without dependency to the parser framework. When naming the models, choose the same name for all models, so only the file extension differs. Put all models in a folder called `models` in the test fragment.
+
+After you created the models, you can simply add the following methods to the test class.
+```
+    @Test
+    public void test1() throws Exception {
+        testRegular("fileNameWithoutExtension");
+    }
+
+    @Test
+    public void test1Incremental() throws Exception {
+        testIncremental("fileNameWithoutExtension");
+    }
+```
+The test framework will take care of all necessary steps for testing the transformation. Finally, you receive a message indicating if there were any differences. If this is the case, you can activate a debug serialization of the expected and the actual transformation result by adding the statement `setDebugSerializationDir(new File("directory"));` before the call to the test method.
+
+If the first test fails, you have some errors in your mapping between the diagram types. Another option is that you have an issue in your model files such as the order of elements does not match. If the latter holds true, just reorder the elements in the model files util they match. This will not be an issue later because the incremental execution mode will ensure that matching elements will be updated.
+
+If the second test fails, your transformation is not executable in an incremental way. This can happen if you use language constructs that are not supported in incremental execution mode as stated above. The second test can fail or succeed independently of the first test.
