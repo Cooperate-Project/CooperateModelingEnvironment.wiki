@@ -1,6 +1,6 @@
 The goal of this page is creating transformations between textual and graphical representations of a UML diagram. This requires the following steps:
-1. [Create projects](#Create-Projects)
-2. [Create transformations](#Create-Transformations)
+1. [Create projects](#create-projects)
+2. [Create transformations](#create-transformations)
 3. Create trace transformations
 
 ## Foundations
