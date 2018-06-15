@@ -21,6 +21,7 @@ Modeling Environment
   * [Enterprise Architect Connection](Evaluation-of-Enterprise-Architect-Connector)
 * [Adding New Diagram Types](Adding-New-Diagram-Types)
   * [Creating a Textual Editor](Creating-a-Textual-Editor)
+  * [Creating Transformations](Create-Transformations-between-Textual-and-Graphical-Presentations)
   * [Adding Required UI Elements](Adding-Required-UI-Elements)
 * Development Notes
   * [Papyrus Customization](Customization-of-the-Papyrus-Editor)
