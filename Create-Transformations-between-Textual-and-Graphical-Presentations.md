@@ -294,6 +294,8 @@ when {self.mappingOperation.name = "diagramToDiagram"}
 
 In order to create such mappings, the best approach is to have a look at the model transformations for both directions (T2G and G2T) at the same time. Take a mapping operation from the source transformation (for a T2G trace transformation, the source transformation would be the T2G transformation and the G2T transformation would be the target transformation) and look for mappings in the target transformation that yield the context type. In the mapping operation for this mapping operation's trace record, you have to create trace records for all mappings that yield this type as well as dependent mappings for which no better trace record exists.
 
+Because creating trace transformations is quite challenging and highly depends on the concrete transformations, it is hard to give more detailled instructions. It is always beneficial to have a look at exsting trace transformations such as the ones for the [class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/tree/master/bundles/de.cooperateproject.modeling.transformation.cls/transforms).
+
 ### Testing Trace Transformations
 You already created the infrastructure for the trace transformation tests before. You already created test models for the model transformation tests as well. The only thing you have to do is to add a test to the appropriate test class. A test method can look like this:
 
