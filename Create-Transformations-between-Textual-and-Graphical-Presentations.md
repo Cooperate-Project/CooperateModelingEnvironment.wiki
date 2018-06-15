@@ -1,6 +1,6 @@
 The goal of this page is creating transformations between textual and graphical representations of a UML diagram. This requires the following steps:
-1. Create projects
-2. Create transformations
+1. [Create projects](#Create-Projects)
+2. [Create transformations](#Create-Transformations)
 3. Create trace transformations
 
 ## Foundations
@@ -17,7 +17,7 @@ The goal of this page is creating transformations between textual and graphical 
   * Official UML standard
   * Important topics depend on the chosen diagram type, you should read this on demand
 
-## Create projects
+## Create Projects
 We need one project hosting the transformations as well as helper code, and another one hosting the test cases.
 
 * Create a project called `de.cooperateproject.modeling.transformation.XYZ` and replace XYZ by the name you used in your textual editor plugin name.
@@ -57,7 +57,7 @@ We need one project hosting the transformations as well as helper code, and anot
   * Create a test class called `TextualToGraphicalXYZTest`according to the example given for [the class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/tests/de.cooperateproject.modeling.transformation.cls.tests/src/de/cooperateproject/modeling/transformation/cls/tests/TextualToGraphicalClassTest.java). You can omit the methods marked with `@Test`.
   * Create a test class called `TextualToGraphicalXYZTraceTest`according to the example given for [the class diagram](https://github.com/Cooperate-Project/CooperateModelingEnvironment/blob/master/tests/de.cooperateproject.modeling.transformation.cls.tests/src/de/cooperateproject/modeling/transformation/cls/tests/TextualToGraphicalClassTraceTest.java). You can omit the methods marked with `@Test`.
 
-## Create transformations
+## Create Transformations
 Our objective is to create a set of transformations that transform textual and graphical diagrams in a bidirectional and incremental way. Bidirectional means that the transformation can be executed in both directions. Incremental means that only a small set of changes is applied to an existing model that describes the required changes. The opposite would be a transformation that completely regenerates the target diagram. This, however, would remove all information that is not part of the transformation description, e.g. because there is no matching element that represents this information in the other diagram. We achieve this by coupling two unidirectional transformations and by transforming the trace record of the executed transformation into the trace record of the opposite transformation. For a detailed explanation of the approach, please refer to [our publication](http://ceur-ws.org/Vol-1827/paper5.pdf).
 
 ![Overview of coupled unidirectional transformations and trace transformations.](https://cooperate-project.github.io/hosting/wiki/img/bxTransformation_overview.svg)
