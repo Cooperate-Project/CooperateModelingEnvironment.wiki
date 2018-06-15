@@ -1,7 +1,7 @@
 The goal of this page is creating transformations between textual and graphical representations of a UML diagram. This requires the following steps:
 1. [Create projects](#create-projects)
 2. [Create transformations](#create-transformations)
-3. Create trace transformations
+3. [Create trace transformations](#create-trace-transformations)
 
 ## Foundations
 * QVT-O
@@ -274,4 +274,34 @@ mapping trace::TraceRecord::traceRecord() : List(trace::TraceRecord)
 }
 ```
 
-You perform the actual trace record mappings in the `traceRecordElement` mappings.
+You perform the actual trace record mappings in the `traceRecordElement` mappings. The code above simply calls all mappings (after you added them) and tries to create a trace record. The single mappings are guarded with `when` statements that decide if the currently processed trace record can be handled. If so, they create trace records.
+
+An example for such a mapping is given below. The excerpt handles the mapping operation `diagramToDiagram` in a trace record of the T2G trace transformation. The incoming trace record recorded the mapping from a textual class diagram element to a graphical class diagram element. To access the graphical diagram element, we use the query `getResult` on the currently processed trace record and access the `modelElement` property. To access the textual diagram element, we use the query `getSelf` on the trace record and access the `modelElement` property. The yielded elements are always typed as `EObject`. To access further properties of them, we have to cast them to the appropriate type.
+
+Because the graphical diagram element is mapped to two textual elements, the mapping has to yield two trace records. Remember: The result of the whole T2G trace transformation will be a trace to be used with the G2T transformation. We create two `TraceRecord` elements. The first statement covers the `diagramToDiagram` mapping operation. The name of the mapping operation is the first argument. The second and third argument is the name of the context model element and the actual context model element. The fourth and fifth arguments are the name of the result objects and the actual result object. The constructor only takes model elements explicitly typed as EObject. You can use the query `eobject` to cast any model element to EObject. The second statement covers the mapping operation `diagramToRootPackage` in a similar way.
+
+```
+mapping trace::TraceRecord::traceRecordDiagram() : List(trace::TraceRecord)
+when {self.mappingOperation.name = "diagramToDiagram"}
+{
+    var notationDiagram := self.getResult().modelElement;
+    var classDiagram := self.getSelf().modelElement.oclAsType(cls::ClassDiagram);
+    
+    result += new TraceRecord("diagramToDiagram", "Diagram", notationDiagram, "ClassDiagram", classDiagram.eobject());
+    result += new TraceRecord("diagramToRootPackage", "Diagram", notationDiagram, "Package", classDiagram.rootPackage.eobject());
+}
+```
+
+In order to create such mappings, the best approach is to have a look at the model transformations for both directions (T2G and G2T) at the same time. Take a mapping operation from the source transformation (for a T2G trace transformation, the source transformation would be the T2G transformation and the G2T transformation would be the target transformation) and look for mappings in the target transformation that yield the context type. In the mapping operation for this mapping operation's trace record, you have to create trace records for all mappings that yield this type as well as dependent mappings for which no better trace record exists.
+
+### Testing Trace Transformations
+You already created the infrastructure for the trace transformation tests before. You already created test models for the model transformation tests as well. The only thing you have to do is to add a test to the appropriate test class. A test method can look like this:
+
+```
+@Test
+public void testWithoutPackages() throws Exception {
+    testTraceTransformation("fileNameWithoutExtension");
+}
+```
+
+Again, if the test fails, you can simply use the `setDebugSerializationDir(new File(pathToDirectory));` statement to activate debug serialization of the expected and the actual transformation result. The traces will already be sorted by name and context. Thereby, you can simply use a side-by-side text comparison tool to find differences. This especially helps to identify missing mappings.
