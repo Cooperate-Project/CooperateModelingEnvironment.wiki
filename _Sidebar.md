@@ -1,6 +1,7 @@
 Modeling Environment
 * [Installation](Installation-of-Modeling-Environment)
   * [Switching between Repositories](Switching-between-Release-and-Snapshot-Repositories)
+* [Pitfalls](Pitfalls)
 * [Quick Start Guide](Quick-Start-Guide-of-Modeling-Environment)
 * [Concept](Envisioned-Modeling-Environment)
 * [Editors](Editors-in-Modeling-Environment)
@@ -10,6 +11,7 @@ Modeling Environment
     * [Component Diagram Syntax](Component-Diagram-Syntax)
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
   * [Focus Transfer](Focus-Transfer)
+  * [Exporting Diagrams as Image](Exporting-Diagrams-as-Image)
 
 [Development Environment](Development-Environment)
 * [Technical Evaluation](Technical-Evaluation)
@@ -17,6 +19,10 @@ Modeling Environment
   * [Graphical Editor](Evaluation-of-Graphical-Editor)
   * [Textual Editor](Evaluation-of-Textual-Editor-Technology)
   * [Enterprise Architect Connection](Evaluation-of-Enterprise-Architect-Connector)
+* [Adding New Diagram Types](Adding-New-Diagram-Types)
+  * [Creating a Textual Editor](Creating-a-Textual-Editor)
+  * [Creating Transformations](Create-Transformations-between-Textual-and-Graphical-Presentations)
+  * [Adding Required UI Elements](Adding-Required-UI-Elements)
 * Development Notes
   * [Papyrus Customization](Customization-of-the-Papyrus-Editor)
   * [Textual Editor Implementation](Implementing-a-Textual-Editor)
