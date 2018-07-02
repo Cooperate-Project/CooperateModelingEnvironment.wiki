@@ -12,6 +12,7 @@ Modeling Environment
   * [Graphical Editor](Graphical-Editor-in-Modeling-Environment)
   * [Focus Transfer](Focus-Transfer)
   * [Exporting Diagrams as Image](Exporting-Diagrams-as-Image)
+  * [Export models from CDO](Export-models-from-CDO)
 
 [Development Environment](Development-Environment)
 * [Technical Evaluation](Technical-Evaluation)
