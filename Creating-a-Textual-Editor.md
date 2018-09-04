@@ -4,7 +4,7 @@ The goal of this page is to create a textual editor for a chosen diagram type th
 3. [Implementation of state calculators](#implementation-of-state-calculators)
 4. [Implementation of outline](#implementation-of-outline)
 5. [Implementation of formatter](#implementation-of-formatter)
-6. Implementation of comparator for CDO
+6. [Implementation of comparator for CDO](#implementation-of-comparator-for-cdo)
 
 Please note that automated issue resolutions and state calculators are interwined. You often cannot implement them sequentially but have to do tasks from one step while doing the other.
 
@@ -508,3 +508,44 @@ The formatter enforces a common style in the textual representation. When loadin
 For every element that shall be formatted, you have to add a dispatch method `format(T element, extension IFormattableDocument document)`. Inside the method, you have to call `format` on all direct child elements that shall be formatted. For a description of the API, please consult the [Xtext documentation](https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#formatting).
 
 In order to avoid formatting region conflicts, we suggest to always either prepend or append spaces and newlines.
+
+## Implementation of Comparator for CDO
+Matching of model elements is important to realize incremental model updates after editing models in the textual editor. The matcher has to provide rules for matching elements originating from different models.
+
+The code generator already created an initial version of this matcher in the UI project of your textual notation. It is located in the `cdoxtext` package and called `MatchEngineFactory.xtend`. You have to replace the `getMatchEngine` method with the following snippet:
+
+```
+override getMatchEngine() {
+	val idComputation = new Function<EObject, String>() {
+		override apply(EObject input) {
+			if (input === null) {
+				return null;
+			}
+			val cdoObject = CDOUtil.getCDOObject(input)
+			cdoObject.cdoID.toString
+		}
+	}
+	
+	val idFunction = new Function<EObject, String>() {
+		override apply(EObject input) {				
+			switch input {
+				UMLReferencingElement<?>: input.class.simpleName + "_UMLReferencingElement" + idComputation.apply(input.referencedElement)
+				StringExpression: "StringExp" + input.name
+				default: null
+			}
+		}
+	}
+	
+	val proxMatcher = new ProximityEObjectMatcher(dfProvider.get)
+	val matcher = new IdentifierEObjectMatcher(proxMatcher, idFunction)
+	return new DefaultMatchEngine(matcher, new DefaultComparisonFactory(new DefaultEqualityHelperFactory()))
+}
+```
+
+The snipped calculates an ID for every model element. The matcher uses the IDs of the elements to match elements. For most elements, the snippet is sufficient to calculate an ID. It is, however, not sufficient if the model element does not inherit from UMLReferencingElement or refers to the same UMLReferencingElement as another element. For both cases, you have to add a case in the switch that defines an alternative ID computation.
+
+The excerpt below describes the ID computation for a cardinality element. Please note that the resulting ID has to be unique for the model. For the class diagram, this holds true if we combine the name of the cardinality class (Cardinality), the containing feature name (upper / lower) and the ID of the referenced UML element.
+
+```
+Cardinality: Cardinality.simpleName + input.eContainingFeature.name + idComputation.apply(input.referencedElement)
+```
