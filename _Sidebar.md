@@ -26,10 +26,6 @@ Modeling Environment
   * [Creating Transformations](Create-Transformations-between-Textual-and-Graphical-Presentations)
   * [Tailoring of Graphical Editor](Tailor-the-graphical-editor-to-the-limitations-of-the-textual-representation)
   * [Adding Required UI Elements](Adding-Required-UI-Elements)
-* Development Notes
-  * [Papyrus Customization](Customization-of-the-Papyrus-Editor)
-  * [Textual Editor Implementation](Implementing-a-Textual-Editor)
-  * [Wizard Accessibility](Wizard-Accessibility)
 
 Tools
 * [Papyrus Textual Diagram Provider](Papyrus-Textual-Diagram-Provider)
