@@ -4,7 +4,8 @@ The goal of this page is to create a textual editor for a chosen diagram type th
 3. [Implementation of state calculators](#implementation-of-state-calculators)
 4. [Implementation of outline](#implementation-of-outline)
 5. [Implementation of formatter](#implementation-of-formatter)
-6. [Implementation of comparator for CDO](#implementation-of-comparator-for-cdo)
+6. [Implementation of templates](#implementation-of-templates)
+7. [Implementation of comparator for CDO](#implementation-of-comparator-for-cdo)
 
 Please note that automated issue resolutions and state calculators are interwined. You often cannot implement them sequentially but have to do tasks from one step while doing the other.
 
@@ -508,6 +509,28 @@ The formatter enforces a common style in the textual representation. When loadin
 For every element that shall be formatted, you have to add a dispatch method `format(T element, extension IFormattableDocument document)`. Inside the method, you have to call `format` on all direct child elements that shall be formatted. For a description of the API, please consult the [Xtext documentation](https://www.eclipse.org/Xtext/documentation/303_runtime_concepts.html#formatting).
 
 In order to avoid formatting region conflicts, we suggest to always either prepend or append spaces and newlines.
+
+## Implementation of Templates
+It is possible to define custom templates in a templates.xml file, placed at the .ui project of the diagram type. Besides a name, an id and a short description, the context of the template and the pattern itself have to be provided. Autoinsert and enabled should be set true, deleted false.
+Patterns are defined as follows:
+* all elements of the pattern that should appear as plain text just like in the pattern, e.g. keywords: can be just typed. 
+* elements which specifiy e.g. names: ${name} 
+  * "name" will appear as a suggestion, but the user will be given the opportunity to change it.
+* selections between elements of a specific type: $(variableName:CrossReference(ElementInMetamodel)}
+  * the variableName can be used to use the same chosen value at all occurences of variables with the same name
+  * the ElementInMetamodel specifies the element that should be placed here and so the type of elements the user can choose between. 
+  * Example: 
+    ```
+    - port ${portName} realizes ${type:CrossReference(Port.realizedClassifier)}
+    ```
+    inserts a new, private port. "- port" and "realizes" will just appear as given in the template. "portName" allows      the user to either accept this name or change it without giving suggestions. For the type, there will appear all elements that are suitable for the realizedClassifier property of Port in the metamodel. 
+* Complete Example: 
+```
+<template autoinsert="true" context="de.cooperateproject.modeling.textual.component.Component.Port" deleted="false" 
+description="inserts a new port" enabled="true" id="cmpport" name="Insert port">
+- port ${portName} realizes ${type:CrossReference(Port.realizedClassifier)}</template>
+```
+
 
 ## Implementation of Comparator for CDO
 Matching of model elements is important to realize incremental model updates after editing models in the textual editor. The matcher has to provide rules for matching elements originating from different models.
