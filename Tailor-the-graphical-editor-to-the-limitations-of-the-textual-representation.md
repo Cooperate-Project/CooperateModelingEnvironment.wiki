@@ -1,4 +1,4 @@
-# Customization of the Papyrus Editor
+# Tailor the graphical editor to the limitations of the textual representation
 ## Viewpoint Configuration
 The Papyrus Viewpoint determines which graphical elements appear in the palette (usually on the right side of the editor) and which elements are proposed in the mouseover menus. We use the Viewpoint Configuration to show only the elements graphically, we can represent in our textual model. To provide our own Cooperate Viewpoint, we have to use the `org.eclipse.papyrus.infra.viewpoints.policy.custom` extension point. We registered the file `resource/CooperateModeling.configuration`. In this XML-file we specified rules describing what we want to see in the editor and to which diagram types we want this rules to apply. The file also defines a Stakeholder but currently we are not concerned with this. The file can be edited with the Papyrus Viewpoints Configuration Model Editor. 
 
