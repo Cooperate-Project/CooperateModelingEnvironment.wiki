@@ -17,3 +17,14 @@ In order to display your wizard, you have to add an extension to Eclipse:
   * The final perspective should be `de.cooperateproject.ui.perspective`
 
 After these steps, you wizard should be available from the new menu of Eclipse and it should be located in the `Cooperate` category.
+
+## Wizard Accessbility
+When creating wizards we need to ensure the accessibility of textboxes.
+
+To link a label "label" with a textbox "text" you can use the following:
+>Accessible accLabel = label.getAccessible();    
+>Accessible accText = text.getAccessible();    
+>accLabel.addRelation(ACC.RELATION_LABEL_FOR, accText);    
+>accText.addRelation(ACC.RELATION_LABELLED_BY, accLabel);
+
+This way a screenreader reads the corresponding label when hovering over a textbox.
